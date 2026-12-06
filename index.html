@@ -162,7 +162,7 @@
 
   }
 
-  section { margin-bottom: 80px; }
+  section { margin-bottom: 80px; scroll-margin-top: 80px; }
 
   /* ── HERO ── */
 
@@ -196,6 +196,20 @@
 
     box-shadow: 6px 6px 0 var(--border);
 
+  }
+
+  .hero-left .hero-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .hero-left .hero-link {
+    justify-content: center;
+    white-space: nowrap;
+    padding: 7px 6px;
+    letter-spacing: 0.02em;
   }
 
   .hero-right { padding-top: 8px; }
@@ -454,90 +468,91 @@
 
   /* ── PUBLICATIONS ── */
 
-  .pub-list { display: flex; flex-direction: column; gap: 20px; }
+  .pub-list { display: flex; flex-direction: column; }
 
   .pub-item {
-
-    background: var(--card);
-
-    border: 1px solid var(--border);
-
-    border-left: 3px solid #852936;
-
-    padding: 20px 22px;
-
-    border-radius: 0 2px 2px 0;
-
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
     cursor: pointer;
-
-    transition: box-shadow 0.2s, transform 0.2s;
-
   }
 
-  .pub-item:hover {
+  .pub-item:first-child { padding-top: 4px; }
 
-    box-shadow: 4px 4px 0 var(--border);
+  .pub-item:last-child { border-bottom: none; }
 
-    transform: translate(-2px, -2px);
-
+  .pub-thumb {
+    border-radius: 2px;
+    background: #fff;
+    overflow: hidden;
   }
 
-  .pub-item a { cursor: pointer; }
+  .pub-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .pub-item:hover .pub-thumb img { transform: scale(1.03); }
 
   .pub-title {
-
     font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    transition: color 0.2s;
+  }
 
-    font-size: 16px;
+  .pub-item:hover .pub-title { color: var(--accent); }
 
-    line-height: 1.4;
-
+  .pub-authors {
+    font-size: 13.5px;
+    color: #3A3A35;
+    line-height: 1.6;
     margin-bottom: 6px;
-
   }
 
-  .pub-meta {
+  .pub-authors strong { font-weight: 700; color: var(--fg); }
 
-    font-family: 'DM Mono', monospace;
-
-    font-size: 11px;
-
+  .pub-venue {
+    font-size: 13px;
     color: var(--muted);
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 12px;
-
+    font-style: italic;
+    line-height: 1.6;
   }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  .pub-links a {
+    color: #852936;
+    text-decoration: none;
+    border-bottom: 1px solid #fde8ec;
+    padding-bottom: 1px;
+    transition: border-color 0.15s;
+  }
+
+  .pub-links a:hover { border-color: #852936; }
 
   .pub-badge {
-
     display: inline-block;
-
     font-family: 'DM Mono', monospace;
-
     font-size: 10px;
-
     padding: 2px 8px;
-
     background: #fde8ec;
-
     color: #852936;
-
     border-radius: 100px;
-
     letter-spacing: 0.04em;
-
-  }
-
-  .pub-badge.review {
-
-    background: #deeaf0;
-
-    color: #3a6a7a;
-
   }
 
   /* ── EXPERIENCE ── */
@@ -938,6 +953,8 @@
 
   }
 
+  .modal-abstract { text-align: justify; hyphens: auto; }
+
   .modal-link {
 
     display: inline-flex;
@@ -986,17 +1003,49 @@
 
   /* ── RESPONSIVE ── */
 
+  @media (min-width: 681px) and (max-width: 900px) {
+
+    .hero-left .hero-links { grid-template-columns: 1fr; }
+
+  }
+
+  @media (max-width: 400px) {
+
+    .nav-logo { display: none; }
+
+    nav { justify-content: center; }
+
+  }
+
   @media (max-width: 680px) {
 
     nav { padding: 14px 20px; }
 
-    .nav-links { gap: 16px; }
+    .nav-links { gap: 12px; }
+
+    .nav-links a { font-size: 10.5px; letter-spacing: 0.04em; }
+
+    .nav-logo { font-size: 16px; }
 
     main { padding: 100px 20px 60px; }
 
     .hero { grid-template-columns: 1fr; gap: 28px; }
 
     .edu-item, .exp-item { grid-template-columns: 1fr; gap: 6px; }
+
+    .pub-item { grid-template-columns: 1fr; gap: 14px; }
+
+    .hero-left { max-width: 300px; }
+
+    .modal-abstract { text-align: left; hyphens: manual; }
+
+    .modal-overlay { padding: 12px; }
+
+    .modal-header { padding: 22px 20px 14px; }
+
+    .modal-body { padding: 18px 20px 22px; }
+
+    .modal-title { font-size: 19px; padding-right: 24px; }
 
     footer { flex-direction: column; gap: 8px; text-align: center; }
 
@@ -1016,7 +1065,11 @@
 
     <li><a href="#education">Education</a></li>
 
-    <li><a href="#research">Research</a></li>
+    <li><a href="#labs">Labs</a></li>
+
+    <li><a href="#publications">Publications</a></li>
+
+    <li><a href="#seminars">Seminars</a></li>
 
   </ul>
 
@@ -1028,9 +1081,16 @@
 
   <section class="hero" id="top">
 
-    <div>
+    <div class="hero-left">
 
       <img src="image/Me.JPG" class="hero-photo" alt="Soyun Lee">
+
+      <div class="hero-links">
+        <a href="https://scholar.google.com/citations?user=OQTEtqQAAAAJ" class="hero-link" target="_blank">Google Scholar ↗</a>
+        <a href="https://linkedin.com/in/synuolee" class="hero-link" target="_blank">LinkedIn ↗</a>
+        <a href="mailto:synuolee@kaist.ac.kr" class="hero-link" target="_blank">MailTo ↗</a>
+        <a href="asset/CV_SoyunLee.pdf" class="hero-link" target="_blank">CV ↗</a>
+      </div>
 
     </div>
 
@@ -1040,9 +1100,8 @@
 
       <p class="hero-bio">
 
-        Hello. I'm an M.S. student at KAIST's Graduate School of Metaverse.
-
-        My research focuses on computer vision, particularly generative modeling and interaction for extended reality applications.
+        Hello. I'm an M.S. student at KAIST, advised by Prof. Tae-Kyun Kim. I'm interested in generative modeling, particularly interactive world models. 
+        Previously, I focused on image editing as an undergraduate researcher at Sookmyung Women's University, advised by Prof. Kibeom Hong.
 
       </p>
 
@@ -1061,18 +1120,6 @@
           <span class="interest-tag">Extended Reality</span>
 
         </div>
-
-      </div>
-
-      <div class="hero-links">
-
-        <a href="https://scholar.google.com/citations?user=OQTEtqQAAAAJ" class="hero-link" target="_blank">Google Scholar ↗</a>
-
-        <a href="https://linkedin.com/in/synuolee" class="hero-link" target="_blank">LinkedIn ↗</a>
-
-        <a href="mailto:synuolee@kaist.ac.kr" class="hero-link" target="_blank">MailTo ↗</a>
-
-        <a href="asset/CV_SoyunLee.pdf" class="hero-link" target="_blank">CV ↗</a>
 
       </div>
 
@@ -1132,7 +1179,7 @@
 
           <h3 class="edu-school">Stanford University</h3>
 
-          <p class="edu-degree">Exchange Student, International Honors Program, Summer Session 2025</p>
+          <p class="edu-degree">Visiting Student, Summer Session, International Honors Program (IHP)</p>
 
         </div>
 
@@ -1142,25 +1189,23 @@
 
   </section>
 
-  <!-- RESEARCH -->
+  <!-- LAB AFFILIATIONS -->
 
-  <section id="research">
+  <section id="labs">
 
     <div class="section-header">
 
       <span class="section-num">02</span>
 
-      <h2 class="section-title">Research & Publications</h2>
+      <h2 class="section-title">Lab Affiliations</h2>
 
     </div>
 
     <div style="margin-bottom:24px;">
 
-      <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Lab Affiliation</p>
-
       <div class="exp-item" style="margin-bottom:0;">
 
-        <div class="exp-date">Sep 2026 –<br>Present</div>
+        <div class="exp-date">Aug 2026 –<br>Present</div>
 
         <div>
 
@@ -1178,15 +1223,15 @@
 
     <div style="margin-bottom:24px;">
 
-      <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Lab Affiliation</p>
+      
 
       <div class="exp-item" style="margin-bottom:0;">
 
-        <div class="exp-date">Sep 2025 –<br>Aug 2026</div>
+        <div class="exp-date">Sep 2025 –<br>Jul 2026</div>
 
         <div>
 
-          <div class="exp-org">AIV Lab</div>
+          <div class="exp-org">AI Vision Lab</div>
 
           <div class="exp-role">Undergraduate Researcher</div>
 
@@ -1200,99 +1245,78 @@
 
     </div>
 
-    <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Publications</p>
+    </section>
+
+  <!-- PUBLICATIONS -->
+
+  <section id="publications">
+
+    <div class="section-header">
+
+      <span class="section-num">03</span>
+
+      <h2 class="section-title">Publications</h2>
+
+    </div>
 
     <p style="font-size:11px;color:var(--muted);margin-bottom:12px;">* Corresponding authors.</p>
 
     <div class="pub-list">
 
-      <div class="pub-item" data-project=""FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing"">
-
-        <div style="margin-bottom:8px;">
-
-          <span class="pub-badge">AAAI 2027</span>
-
+      <div class="pub-item" data-project="FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing">
+        <div class="pub-thumb"><img src="image/FCEdit_architecture.png" alt="FCEdit overview" loading="lazy"></div>
+        <div class="pub-body">
+          <h3 class="pub-title">FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing</h3>
+          <p class="pub-authors"><strong>Soyun Lee</strong>, Chaewon Park, Sehwa Lee, Tae-Kyun Kim<sup>*</sup>, Kibeom Hong<sup>*</sup></p>
+          <p class="pub-venue">The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027 (Acceptance rate: 13.2%)</p>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2611.37258" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          </div>
         </div>
-
-        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-
-          <h3 class="pub-title" style="margin:0;">"FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing"</h3>
-
-          <a href="https://arxiv.org/abs/2611.37258" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">arXiv ↗</a>
-
-        </div>
-
-        <div class="pub-meta">
-
-          <span>Soyun Lee, Chaewon Park, Sehwa Lee, Tae-Kyun Kim<sup></sup>, Kibeom Hong<sup></sup>.</span>
-
-          <span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027.</span>
-
-          <span>Acceptance rate: 13.2%</span>
-
-        </div>
-
       </div>
 
-      <div class="pub-item" data-project=""BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing"">
-
-        <div style="margin-bottom:8px;">
-
-          <span class="pub-badge">AAAI 2027</span>
-
+      <div class="pub-item" data-project="BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing">
+        <div class="pub-thumb"><img src="image/BindEdit_architecture.png" alt="BindEdit overview" loading="lazy"></div>
+        <div class="pub-body">
+          <h3 class="pub-title">BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing</h3>
+          <p class="pub-authors">Chaewon Park, <strong>Soyun Lee</strong>, Naeun Lee, Jaeyeon Kang, Minjung Shin, Seogkyu Jeon, Kibeom Hong</p>
+          <p class="pub-venue">The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027 (Acceptance rate: 13.2%)</p>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2606.18906" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          </div>
         </div>
-
-        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-
-          <h3 class="pub-title" style="margin:0;">"BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing"</h3>
-
-          <a href="https://arxiv.org/abs/2606.18906" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">arXiv ↗</a>
-
-        </div>
-
-        <div class="pub-meta">
-
-          <span>Chaewon Park, Soyun Lee, Naeun Lee, Jaeyeon Kang, Minjung Shin, Seogkyu Jeon, Kibeom Hong.</span>
-
-          <span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027.</span>
-
-          <span>Acceptance rate: 13.2%</span>
-
-        </div>
-
       </div>
 
-      <div class="pub-item" data-project=""Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation"">
-
-        <div style="margin-bottom:8px;">
-
-          <span class="pub-badge">IPIU 2026</span>
-
+      <div class="pub-item" data-project="Freeing Appearance in Frequency-aware Image Editing with Amplitude Manipulation">
+        <div class="pub-thumb"><img src="image/IPIU_architecture.png" alt="Freeing Appearance in Frequency-aware Image Editing with Amplitude Manipulation overview" loading="lazy"></div>
+        <div class="pub-body">
+          <h3 class="pub-title">Freeing Appearance in Frequency-aware Image Editing with Amplitude Manipulation</h3>
+          <p class="pub-authors"><strong>Soyun Lee</strong>, Chaewon Park, Kibeom Hong</p>
+          <p class="pub-venue">38th Workshop on Image Processing and Image Understanding (IPIU), Jeju, Feb. 2026</p>
+          <div class="pub-links">
+            <a href="asset/IPIU_2026_ADAM.pdf" target="_blank">PDF ↗</a>
+            <a href="asset/IPIU_Poster.pdf" target="_blank">Poster ↗</a>
+          </div>
         </div>
-
-        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-
-          <h3 class="pub-title" style="margin:0;">"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation"</h3>
-
-          <a href="asset/IPIU_2026_ADAM.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
-
-          <a href="asset/IPIU_Poster.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">Poster ↗</a>
-
-        </div>
-
-        <div class="pub-meta">
-
-          <span>Soyun Lee, Chaewon Park, Kibeom Hong. (38th Workshop on Image Processing and Image Understanding). Jeju, Feb 2026.</span>
-
-        </div>
-
       </div>
 
     </div>
 
-    <div style="margin-top:28px;">
+    </section>
 
-      <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Lab Seminars</p>
+  <!-- LAB SEMINARS -->
+
+  <section id="seminars">
+
+    <div class="section-header">
+
+      <span class="section-num">04</span>
+
+      <h2 class="section-title">Lab Seminars</h2>
+
+    </div>
+
+    <div>
 
       <div style="display:flex;flex-direction:column;gap:8px;">
 
@@ -1350,7 +1374,7 @@
 
   <span class="footer-name">Soyun Lee</span>
 
-  <span class="footer-note">synuolee@kaist.ac.kr  ·  Seoul, KR</span>
+  <span class="footer-note">synuolee@kaist.ac.kr  ·  Daejeon, KR</span>
 
 </footer>
 
@@ -1381,73 +1405,44 @@
 <script>
 
 const projects = {
-
   "FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing": {
-
-    type: "Research", date: "Feb 2027", memo: "AAAI 2027 · 1st Author",
-
-    images: ["image/FCEdit_teaser.pdf"],
-
-    overview: "FCEdit is a source-consistent, inversion-free framework for rectified-flow image editing. It combines Frequency-wise Correction (FWC) and Soft Gate Decomposition (SGD) to preserve source structure and background while applying text-guided edits.",
-
-    pdfs: [],
-
-    url: "https\://arxiv.org/abs/2611.37258"
-
-  },
-
-  "\"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation\"": {
-
-    type: "Research", date: "Nov 2025 – Feb 2026", memo: "IPIU 2026 · 1st Author",
-
-    images: ["image/IPIU.png"],
-
-    overview: "Existing frequency-based image editing methods preserve structural layout by anchoring low-frequency components — but this inadvertently <em>locks</em> global appearance (color, lighting, style), since these are also low-frequency signals. We propose <strong>ADAM (Appearance-aware Decoupled Amplitude Manipulation)</strong>, a zero-shot, training-free framework that resolves this conflict.<br><br>ADAM introduces a <strong>three-band spectral partitioning</strong> strategy: the low-frequency band governs global appearance, a \"donut-shaped\" mid-frequency band anchors structural boundaries, and the high-frequency band handles fine texture. Within the low-frequency band, ADAM decouples amplitude from phase — the conditional amplitude injects target appearance (color, style), while the unconditional phase retains the source geometric layout. This enables disentangled control over appearance and structure without any mask or inversion.",
-
-    tasks: [
-
-      "Identified and formalized the core limitation of binary high-pass filtering in frequency-aware editing (appearance locking)",
-
-      "Designed the three-band spectral partitioning strategy and the Amplitude-Phase Decoupling (AMP) mechanism",
-
-      "Curated specialized Appearance Splits from LoMoE and OIR benchmarks for global attribute evaluation",
-
-      "Conducted the full experimental pipeline: implementation, ablation studies, quantitative & qualitative evaluation (CLIP Score, LPIPS on Appearance Test Set and PIE-Bench)"
-
+    "type": "Research",
+    "date": "Feb 2027",
+    "images": [
+      "image/FCEdit_teaser.png"
     ],
-
-    pdfs: [
-
-      { label: "Paper ↗", url: "asset/IPIU_2026_ADAM.pdf" },
-
-      { label: "Poster ↗", url: "asset/IPIU_Poster.pdf" }
-
+    "abstract": "Inversion-free text-guided image editing with pretrained rectified-flow models modifies real images without costly inversion or image-specific optimization. However, errors accumulated along the sampling trajectory cause preserved content to drift from the original image. Existing remedies mitigate this drift with a constant or time-scheduled scalar correction, treating every frequency component as equally reliable, which locks editing into a rigid trade-off between source fidelity and editability. We propose FCEdit, an inversion-free editing framework that calibrates this endpoint correction across time and frequency. A closed-form Wiener gain, built from a spectral prior on the latent and an uncertainty model of the learned flow, determines how far each frequency component of the correction should be trusted. This gain recovers prior scalar schedules as frequency-flat special cases. An energy-guided soft decomposition further allocates editing and correction signals without external masks or extra network evaluations. On PIE-Bench, FCEdit substantially improves source consistency while maintaining competitive editability, reducing background LPIPS by 12% relative to the strongest baseline. It is also the most preferred method in a human study.",
+    "pdfs": [],
+    "url": "https://arxiv.org/abs/2611.37258"
+  },
+  "Freeing Appearance in Frequency-aware Image Editing with Amplitude Manipulation": {
+    "type": "Research",
+    "date": "Nov 2025 – Feb 2026",
+    "images": [
+      "image/IPIU_architecture.png"
+    ],
+    "abstract": "Text-guided image editing requires a delicate balance between preserving the source image’s structural layout and injecting new semantic attributes. While previous frequency-domain methods have shown promise in structural preservation through low-frequency filtering, they inherently suffer from appearance locking, where global attributes like color, lighting, and style are inadvertently suppressed. In this paper, we identify that this limitation stems from treating frequency bands as monolithic entities, ignoring the distinct semantic roles of amplitude and phase. To resolve this, we propose ADAM (Appearance-aware Decoupled Amplitude Manipulation), a zero-shot framework that enables high-fidelity appearance editing without compromising structural integrity. Our method introduces a three-band spectral partitioning strategy for mid-frequency anchor to stabilize object boundaries. Crucially, within the low-frequency regime, we decouple the signal to inject conditional amplitude for style modulation while retaining the source phase to anchor the geometric layout. To facilitate rigorous evaluation of global attribute changes, we curate specialized Appearance Splits from existing benchmarks. Extensive experiments demonstrate that ADAM significantly outperforms state-of-the-art methods, effectively freeing the appearance in frequency-aware editing.",
+    "pdfs": [
+      {
+        "label": "Paper ↗",
+        "url": "asset/IPIU_2026_ADAM.pdf"
+      },
+      {
+        "label": "Poster ↗",
+        "url": "asset/IPIU_Poster.pdf"
+      }
     ]
-
   },
-
-  "\"BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing\"": {
-
-    type: "Research", date: "Oct 2025 – Mar 2026", memo: "AAAI 2027 · 2nd Author",
-
-    images: ["image/BindEdit_teaser.pdf"],
-
-    overview: "Real-world images contain multiple objects requiring simultaneous editing, but existing methods fail due to <strong>attention leakage</strong>. BindEdit identifies two distinct failure modes:<br><br><strong>Edit-Token Leakage</strong> — target tokens activate across unintended spatial regions, causing identity blending across objects.<br><strong>Source Dominance Leakage</strong> — residual source token attention suppresses target signals within editable regions.<br><br>BindEdit resolves both within a <strong>single diffusion trajectory</strong> via three losses: Attention Binding Guidance (L_bind) enforces semantic binding and instance-level separation; Source Suppression Guidance (L_supp) rebalances cross-attention to suppress source dominance; Region Fidelity (L_fidelity) consolidates scattered attention into a coherent distribution. Achieves highest CLIP-image scores across all benchmarks and 61.47% overall user preference.",
-
-    tasks: [
-
-      "Participated in experimental pipeline including quantitative evaluation and extended Multi-Object benchmark",
-
-      "Contributed to constructing Multi-Bench, a comprehensive multi-object editing benchmark comprising 238 images uniformly covering 1–5+ simultaneous edit targets across diverse object categories and spatial layouts"
-
+  "BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing": {
+    "type": "Research",
+    "date": "Oct 2025 – Mar 2026",
+    "images": [
+      "image/BindEdit_teaser.png"
     ],
-
-    pdfs: [],
-
-    url: "https://arxiv.org/abs/2606.18906"
-
+    "abstract": "Real image editing enables precise manipulation of visual content, yet existing methods often fail in complex multi-object scenarios, causing semantic blending, object duplication, or incomplete edits. We attribute these failures to attention leakage, where signals across spatial regions and text tokens become entangled during the denoising process. Specifically, we identify two distinct forms of leakage: Edit-Token Leakage, where ambiguous token-region alignment leads to object blending, and Source Dominance Leakage, where tokens of unchanged source objects overwhelm the attention intended for target entities. To resolve these leakages, we propose BindEdit, which enforces attention-level constraints within a single diffusion trajectory. To suppress Edit-Token Leakage, BindEdit jointly regularizes cross- and self-attention so that each target token group is bound to its corresponding spatial region while maintaining instance-level separation. To suppress Source Dominance Leakage, a cross-attention re-balancing mechanism amplifies target token influence and attenuates residual source semantics within editable regions. Moreover, a region fidelity term ensures that each target concept is expressed coherently across the entire editing mask. Additionally, we propose a comprehensive multi-object benchmark encompassing diverse object counts and categories. Extensive experiments demonstrate that BindEdit consistently outperforms existing methods within a single diffusion trajectory, maintaining robust performance across both single- and multi-object editing scenarios.",
+    "pdfs": [],
+    "url": "https://arxiv.org/abs/2606.18906"
   }
-
 };
 
 // Modal
@@ -1478,8 +1473,6 @@ function openModal(name) {
 
   if (p.date) meta += `<span>${p.date}</span>`;
 
-  if (p.memo) meta += `<span>${p.memo}</span>`;
-
   document.getElementById('modalMeta').innerHTML = meta;
 
   let body = '';
@@ -1488,19 +1481,19 @@ function openModal(name) {
 
     body += `<div class="modal-section">
 
-      ${p.images.map(src => `<img src="${src}" style="width:100%;border-radius:2px;margin-bottom:10px;border:1px solid var(--border);" />`).join('')}
+      ${p.images.map(src => `<img src="${src}" style="width:100%;border-radius:2px;margin-bottom:10px;" />`).join('')}
 
     </div>`;
 
   }
 
-  if (p.overview) {
+  if (p.abstract) {
 
     body += `<div class="modal-section">
 
-      <p class="modal-section-title">Overview</p>
+      <p class="modal-section-title">Abstract</p>
 
-      <p>${p.overview}</p>
+      <p class="modal-abstract">${p.abstract}</p>
 
     </div>`;
 
@@ -1519,18 +1512,6 @@ function openModal(name) {
         ${p.pdfs && p.pdfs.length > 0 ? p.pdfs.map(pdf => `<a href="${pdf.url}" target="_blank" class="modal-link">${pdf.label}</a>`).join('') : ''}
 
       </div>
-
-    </div>`;
-
-  }
-
-  if (p.tasks && p.tasks.length > 0) {
-
-    body += `<div class="modal-section">
-
-      <p class="modal-section-title">Key Contributions</p>
-
-      <ul>${p.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
 
     </div>`;
 
