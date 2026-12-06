@@ -1,22 +1,41 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Soyun Lee</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
+
   :root {
+
     --bg: #FFFFFF;
+
     --fg: #2A1A1E;
+
     --accent: #852936;
+
     --accent2: #C5D9E2;
+
     --muted: #8A7A7E;
+
     --border: #E8DEDE;
+
     --card: #FAF7EA;
+
     --tag-research: #fde8ec;
+
     --tag-research-text: #852936;
+
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,852 +43,1535 @@
   html { scroll-behavior: smooth; }
 
   body {
+
     background: var(--bg);
+
     color: var(--fg);
+
     font-family: 'DM Sans', sans-serif;
+
     font-size: 15px;
+
     line-height: 1.7;
+
     min-height: 100vh;
+
   }
 
   /* ── NOISE OVERLAY ── */
+
   body::before {
+
     content: '';
+
     position: fixed;
+
     inset: 0;
+
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+
     pointer-events: none;
+
     z-index: 999;
+
     opacity: 0.6;
+
   }
 
   /* ── NAV ── */
+
   nav {
+
     position: fixed;
+
     top: 0; left: 0; right: 0;
+
     z-index: 100;
+
     padding: 18px 40px;
+
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
+
     background: rgba(255,255,255,0.92);
+
     backdrop-filter: blur(12px);
+
     border-bottom: 1px solid var(--border);
+
   }
 
   .nav-logo {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 18px;
+
     letter-spacing: 0.02em;
+
     text-decoration: none;
+
     color: var(--fg);
+
   }
 
   .nav-links {
+
     display: flex;
+
     gap: 32px;
+
     list-style: none;
+
   }
 
   .nav-links a {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 12px;
+
     font-weight: 400;
+
     letter-spacing: 0.08em;
+
     text-transform: uppercase;
+
     color: var(--muted);
+
     text-decoration: none;
+
     transition: color 0.2s;
+
   }
 
   .nav-links a:hover { color: var(--fg); }
 
   /* ── MAIN LAYOUT ── */
+
   main {
+
     max-width: 900px;
+
     margin: 0 auto;
+
     padding: 120px 40px 80px;
+
   }
 
   section { margin-bottom: 80px; }
 
   /* ── HERO ── */
+
   .hero {
+
     padding-top: 20px;
+
     padding-bottom: 20px;
+
     display: grid;
+
     grid-template-columns: 1fr 2fr;
+
     gap: 60px;
+
     align-items: start;
+
   }
 
   .hero-photo {
+
     width: 100%;
+
     aspect-ratio: 3/4;
+
     object-fit: cover;
+
     border-radius: 2px;
+
     filter: grayscale(15%);
+
     box-shadow: 6px 6px 0 var(--border);
+
   }
 
   .hero-right { padding-top: 8px; }
 
   .hero-eyebrow {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     letter-spacing: 0.1em;
+
     text-transform: uppercase;
+
     color: #852936;
+
     margin-bottom: 12px;
+
   }
 
   .hero-name {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: clamp(38px, 5vw, 58px);
+
     line-height: 1.05;
+
     margin-bottom: 24px;
+
     letter-spacing: -0.01em;
+
   }
 
   .hero-name em {
+
     font-style: italic;
+
     color: #852936;
+
   }
 
   .hero-bio {
+
     font-size: 15px;
+
     color: #3A3A35;
+
     line-height: 1.75;
+
     margin-bottom: 28px;
+
     max-width: 480px;
+
   }
 
   .hero-interests {
+
     margin-bottom: 32px;
+
   }
 
   .hero-interests p {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     letter-spacing: 0.05em;
+
     text-transform: uppercase;
+
     color: var(--muted);
+
     margin-bottom: 10px;
+
   }
 
   .interest-tags {
+
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 6px;
+
   }
 
   .interest-tag {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     padding: 4px 10px;
+
     border: 1px solid #E1AEBC;
+
     border-radius: 100px;
+
     color: #852936;
+
     background: #fde8ec;
+
   }
 
   .hero-links {
+
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 10px;
+
   }
 
   .hero-link {
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 6px;
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     letter-spacing: 0.05em;
+
     text-decoration: none;
+
     color: #2A1A1E;
+
     border: 1px solid #C5D9E2;
+
     padding: 7px 14px;
+
     border-radius: 2px;
+
     background: #F0F6F9;
+
     transition: background 0.18s, color 0.18s, border-color 0.18s;
+
   }
 
   .hero-link:hover {
+
     background: #C5D9E2;
+
     border-color: #9abfce;
+
     color: #2A1A1E;
+
   }
 
   /* ── SECTION HEADER ── */
+
   .section-header {
+
     display: flex;
+
     align-items: baseline;
+
     gap: 16px;
+
     margin-bottom: 36px;
+
     padding-bottom: 14px;
+
     border-bottom: 1px solid var(--border);
+
   }
 
   .section-title {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 26px;
+
     letter-spacing: -0.01em;
+
   }
 
   .section-num {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: #852936;
+
     letter-spacing: 0.08em;
+
   }
 
   /* ── EDUCATION ── */
+
   .edu-list { display: flex; flex-direction: column; gap: 28px; }
 
   .edu-item {
+
     display: grid;
+
     grid-template-columns: 140px 1fr;
+
     gap: 24px;
+
   }
 
   .edu-date {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
     padding-top: 4px;
+
     line-height: 1.5;
+
   }
 
   .edu-school {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 18px;
+
     margin-bottom: 3px;
+
   }
 
   .edu-degree {
+
     font-size: 13.5px;
+
     color: #3A3A35;
+
     margin-bottom: 4px;
+
   }
 
   .edu-detail {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
     line-height: 1.8;
+
   }
 
   /* ── PUBLICATIONS ── */
+
   .pub-list { display: flex; flex-direction: column; gap: 20px; }
 
   .pub-item {
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-left: 3px solid #852936;
+
     padding: 20px 22px;
+
     border-radius: 0 2px 2px 0;
+
     cursor: pointer;
+
     transition: box-shadow 0.2s, transform 0.2s;
+
   }
 
   .pub-item:hover {
+
     box-shadow: 4px 4px 0 var(--border);
+
     transform: translate(-2px, -2px);
+
   }
 
   .pub-item a { cursor: pointer; }
 
   .pub-title {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 16px;
+
     line-height: 1.4;
+
     margin-bottom: 6px;
+
   }
 
   .pub-meta {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 12px;
+
   }
 
   .pub-badge {
+
     display: inline-block;
+
     font-family: 'DM Mono', monospace;
+
     font-size: 10px;
+
     padding: 2px 8px;
+
     background: #fde8ec;
+
     color: #852936;
+
     border-radius: 100px;
+
     letter-spacing: 0.04em;
+
   }
 
   .pub-badge.review {
+
     background: #deeaf0;
+
     color: #3a6a7a;
+
   }
 
   /* ── EXPERIENCE ── */
+
   .exp-list { display: flex; flex-direction: column; gap: 32px; }
 
   .exp-item {
+
     display: grid;
+
     grid-template-columns: 140px 1fr;
+
     gap: 24px;
+
   }
 
   .exp-date {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
     padding-top: 4px;
+
     line-height: 1.5;
+
   }
 
   .exp-org {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 18px;
+
     margin-bottom: 2px;
+
   }
 
   .exp-role {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: #852936;
+
     letter-spacing: 0.05em;
+
     text-transform: uppercase;
+
     margin-bottom: 10px;
+
   }
 
   .exp-desc {
+
     font-size: 13.5px;
+
     color: #3A3A35;
+
     line-height: 1.75;
+
   }
 
   .exp-desc ul {
+
     list-style: none;
+
     padding: 0;
+
   }
 
   .exp-desc li {
+
     padding-left: 16px;
+
     position: relative;
+
     margin-bottom: 5px;
+
   }
 
   .exp-desc li::before {
+
     content: '—';
+
     position: absolute;
+
     left: 0;
+
     color: var(--muted);
+
     font-size: 12px;
+
   }
 
   /* ── TAGS (used in publication modal) ── */
+
   .tag {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 10px;
+
     padding: 2px 8px;
+
     border-radius: 100px;
+
     letter-spacing: 0.03em;
+
   }
 
   .tag-Research { background: #fde8ec; color: #852936; }
 
   /* ── FOOTER ── */
+
   footer {
+
     border-top: 1px solid var(--border);
+
     padding: 32px 40px;
+
     max-width: 900px;
+
     margin: 0 auto;
+
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
+
   }
 
   .footer-name {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 15px;
+
   }
 
   .footer-note {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
   }
 
   /* ── FADE-IN ANIMATION ── */
+
   @keyframes fadeUp {
+
     from { opacity: 0; transform: translateY(18px); }
+
     to   { opacity: 1; transform: translateY(0); }
+
   }
 
   .hero { animation: fadeUp 0.7s ease both; }
+
   section { animation: fadeUp 0.7s ease both; }
+
   section:nth-child(2) { animation-delay: 0.05s; }
+
   section:nth-child(3) { animation-delay: 0.10s; }
+
   section:nth-child(4) { animation-delay: 0.15s; }
+
   section:nth-child(5) { animation-delay: 0.20s; }
+
   section:nth-child(6) { animation-delay: 0.25s; }
 
   /* ── MODAL ── */
+
   .modal-overlay {
+
     position: fixed;
+
     inset: 0;
+
     background: rgba(42, 26, 30, 0.45);
+
     backdrop-filter: blur(6px);
+
     z-index: 500;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     padding: 24px;
+
     opacity: 0;
+
     pointer-events: none;
+
     transition: opacity 0.22s;
+
   }
 
   .modal-overlay.open {
+
     opacity: 1;
+
     pointer-events: all;
+
   }
 
   .modal {
+
     background: #fff;
+
     border: 1px solid var(--border);
+
     border-radius: 4px;
+
     width: 100%;
+
     max-width: 620px;
+
     max-height: 82vh;
+
     overflow-y: auto;
+
     transform: translateY(16px);
+
     transition: transform 0.22s;
+
     position: relative;
+
   }
 
   .modal-overlay.open .modal {
+
     transform: translateY(0);
+
   }
 
   .modal-header {
+
     padding: 28px 28px 0;
+
     position: sticky;
+
     top: 0;
+
     background: #fff;
+
     z-index: 2;
+
     padding-bottom: 16px;
+
     border-bottom: 1px solid var(--border);
+
   }
 
   .modal-close {
+
     position: absolute;
+
     top: 20px;
+
     right: 20px;
+
     background: none;
+
     border: none;
+
     cursor: pointer;
+
     font-size: 20px;
+
     color: var(--muted);
+
     line-height: 1;
+
     padding: 4px;
+
   }
 
   .modal-close:hover { color: var(--fg); }
 
   .modal-tag-row {
+
     display: flex;
+
     gap: 6px;
+
     flex-wrap: wrap;
+
     margin-bottom: 8px;
+
   }
 
   .modal-title {
+
     font-family: 'DM Serif Display', serif;
+
     font-size: 22px;
+
     line-height: 1.3;
+
     margin-bottom: 4px;
+
   }
 
   .modal-meta {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: var(--muted);
+
     display: flex;
+
     gap: 14px;
+
     flex-wrap: wrap;
+
   }
 
   .modal-body {
+
     padding: 22px 28px 28px;
+
   }
 
   .modal-section {
+
     margin-bottom: 20px;
+
   }
 
   .modal-section-title {
+
     font-family: 'DM Mono', monospace;
+
     font-size: 10px;
+
     letter-spacing: 0.08em;
+
     text-transform: uppercase;
+
     color: #852936;
+
     margin-bottom: 8px;
+
   }
 
   .modal-section p, .modal-section li {
+
     font-size: 13.5px;
+
     color: #3A3A35;
+
     line-height: 1.75;
+
   }
 
   .modal-section ul {
+
     list-style: none;
+
     padding: 0;
+
   }
 
   .modal-section li {
+
     padding-left: 16px;
+
     position: relative;
+
     margin-bottom: 4px;
+
   }
 
   .modal-section li::before {
+
     content: '—';
+
     position: absolute;
+
     left: 0;
+
     color: var(--muted);
+
     font-size: 12px;
+
   }
 
   .modal-link {
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 5px;
+
     font-family: 'DM Mono', monospace;
+
     font-size: 11px;
+
     color: #852936;
+
     text-decoration: none;
+
     border-bottom: 1px solid #fde8ec;
+
     padding-bottom: 1px;
+
     margin-top: 12px;
+
     transition: border-color 0.15s;
+
   }
 
   .modal-link:hover { border-color: #852936; }
 
   .modal-link-list {
+
     display: flex;
+
     flex-direction: column;
+
     align-items: flex-start;
+
     gap: 10px;
+
   }
 
   .modal-link-list .modal-link {
+
     margin-top: 0;
+
   }
 
   /* ── RESPONSIVE ── */
+
   @media (max-width: 680px) {
+
     nav { padding: 14px 20px; }
+
     .nav-links { gap: 16px; }
+
     main { padding: 100px 20px 60px; }
+
     .hero { grid-template-columns: 1fr; gap: 28px; }
+
     .edu-item, .exp-item { grid-template-columns: 1fr; gap: 6px; }
+
     footer { flex-direction: column; gap: 8px; text-align: center; }
+
   }
+
 </style>
+
 </head>
+
 <body>
 
 <nav>
+
   <a href="#" class="nav-logo">Soyun Lee</a>
+
   <ul class="nav-links">
+
     <li><a href="#education">Education</a></li>
+
     <li><a href="#research">Research</a></li>
+
   </ul>
+
 </nav>
 
 <main>
 
   <!-- HERO -->
+
   <section class="hero" id="top">
+
     <div>
+
       <img src="image/Me.JPG" class="hero-photo" alt="Soyun Lee">
+
     </div>
+
     <div class="hero-right">
+
       <h1 class="hero-name">Soyun<br><em>Lee.</em></h1>
+
       <p class="hero-bio">
+
         Hello. I'm an M.S. student at KAIST's Graduate School of Metaverse.
+
         My research focuses on computer vision, particularly generative modeling and interaction for extended reality applications.
+
       </p>
+
       <div class="hero-interests">
+
         <p>Research Interests</p>
+
         <div class="interest-tags">
+
           <span class="interest-tag">Computer Vision</span>
-          <span class="interest-tag">Generative Video/World Models</span>
-          <span class="interest-tag">Motion Synthesis</span>
-          <span class="interest-tag">Scene Interaction</span>
+
+          <span class="interest-tag">Generative Models</span>
+
+          <span class="interest-tag">Interactive Video/World Models</span>
+
           <span class="interest-tag">Extended Reality</span>
+
         </div>
+
       </div>
+
       <div class="hero-links">
-        <a href="https://github.com/synuo" class="hero-link" target="_blank">GitHub ↗</a>
+
+        <a href="https://scholar.google.com/citations?user=OQTEtqQAAAAJ" class="hero-link" target="_blank">Google Scholar ↗</a>
+
         <a href="https://linkedin.com/in/synuolee" class="hero-link" target="_blank">LinkedIn ↗</a>
-        <a href="mailto:synuolee@kaist.ac.kr" class="hero-link" target="_blank">synuolee@kaist.ac.kr ↗</a>
-        <a href="asset/CV_Soyun_Lee.pdf" class="hero-link" target="_blank">CV ↗</a>
+
+        <a href="mailto:synuolee@kaist.ac.kr" class="hero-link" target="_blank">MailTo ↗</a>
+
+        <a href="asset/CV_SoyunLee.pdf" class="hero-link" target="_blank">CV ↗</a>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- EDUCATION -->
+
   <section id="education">
+
     <div class="section-header">
+
       <span class="section-num">01</span>
+
       <h2 class="section-title">Education</h2>
+
     </div>
+
     <div class="edu-list">
+
       <div class="edu-item">
+
         <div class="edu-date">Sep 2026 –<br>Present</div>
+
         <div class="edu-body">
+
           <h3 class="edu-school">KAIST (Korea Advanced Institute of Science and Technology)</h3>
+
           <p class="edu-degree">M.S. in Graduate School of Metaverse</p>
+
         </div>
+
       </div>
+
       <div class="edu-item">
+
         <div class="edu-date">Mar 2022 –<br>Aug 2026</div>
+
         <div class="edu-body">
+
           <h3 class="edu-school">Sookmyung Women's University</h3>
+
           <p class="edu-degree">B.S. in Computer Science</p>
+
           <p class="edu-detail">B.S. in Big Data Engineering <span style="color:var(--muted)">(Double Major, COSS)</span></p>
+
         </div>
+
       </div>
+
       <div class="edu-item">
+
         <div class="edu-date">Jun 2025 –<br>Aug 2025</div>
+
         <div class="edu-body">
+
           <h3 class="edu-school">Stanford University</h3>
+
           <p class="edu-degree">Exchange Student, International Honors Program, Summer Session 2025</p>
+
         </div>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- RESEARCH -->
+
   <section id="research">
+
     <div class="section-header">
+
       <span class="section-num">02</span>
-      <h2 class="section-title">Research &amp; Publications</h2>
+
+      <h2 class="section-title">Research & Publications</h2>
+
     </div>
 
     <div style="margin-bottom:24px;">
+
       <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Lab Affiliation</p>
+
       <div class="exp-item" style="margin-bottom:0;">
+
         <div class="exp-date">Sep 2026 –<br>Present</div>
+
         <div>
+
           <div class="exp-org">KCVL</div>
+
           <div class="exp-role">M.S. Student Researcher</div>
+
           <div class="exp-desc">Computer Vision and Learning Lab (KCVL) @ KAIST · Advised by <a href="https://sites.google.com/view/tkkim/home" target="_blank" rel="noopener noreferrer" style="color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">Prof. Tae-Kyun Kim</a></div>
+
         </div>
+
       </div>
+
     </div>
 
     <div style="margin-bottom:24px;">
+
       <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Lab Affiliation</p>
+
       <div class="exp-item" style="margin-bottom:0;">
+
         <div class="exp-date">Sep 2025 –<br>Aug 2026</div>
+
         <div>
+
           <div class="exp-org">AIV Lab</div>
+
           <div class="exp-role">Undergraduate Researcher</div>
+
           <div class="exp-desc">AI Vision Lab @ SMWU · Advised by <a href="https://sites.google.com/sookmyung.ac.kr/aiv-lab-smwu/" target="_blank" rel="noopener noreferrer" style="color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">Prof. Kibeom Hong</a><br>
+
           Focus: Image Editing</div>
+
         </div>
+
       </div>
+
     </div>
 
     <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Publications</p>
+
+    <p style="font-size:11px;color:var(--muted);margin-bottom:12px;">* Corresponding authors.</p>
+
     <div class="pub-list">
-      <div class="pub-item" data-project="&quot;Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation&quot;">
+
+      <div class="pub-item" data-project=""FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing"">
+
         <div style="margin-bottom:8px;">
-          <span class="pub-badge">IPIU 2026</span>
+
+          <span class="pub-badge">AAAI 2027</span>
+
         </div>
+
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-          <h3 class="pub-title" style="margin:0;">"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation"</h3>
-          <a href="asset/IPIU_2026_ADAM.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
-          <a href="asset/IPIU_Poster.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">Poster ↗</a>
+
+          <h3 class="pub-title" style="margin:0;">"FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing"</h3>
+
+          <a href="https://arxiv.org/abs/2611.37258" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">arXiv ↗</a>
+
         </div>
+
         <div class="pub-meta">
-          <span>Soyun Lee, Chaewon Park, Kibeom Hong. (38th Workshop on Image Processing and Image Understanding). Jeju, Feb 2026.</span>
+
+          <span>Soyun Lee, Chaewon Park, Sehwa Lee, Tae-Kyun Kim<sup></sup>, Kibeom Hong<sup></sup>.</span>
+
+          <span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027.</span>
+
+          <span>Acceptance rate: 13.2%</span>
+
         </div>
+
       </div>
-      <div class="pub-item" style="border-left-color: var(--accent2);" data-project="&quot;BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing&quot;">
+
+      <div class="pub-item" data-project=""BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing"">
+
         <div style="margin-bottom:8px;">
-          <span class="pub-badge review">Preprint</span>
+
+          <span class="pub-badge">AAAI 2027</span>
+
         </div>
+
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+
           <h3 class="pub-title" style="margin:0;">"BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing"</h3>
+
           <a href="https://arxiv.org/abs/2606.18906" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">arXiv ↗</a>
+
         </div>
+
         <div class="pub-meta">
-          <span>Chaewon Park, Soyun Lee, Naeun Lee, Minjung Shin, Seogkyu Jeon, Kibeom Hong.</span>
+
+          <span>Chaewon Park, Soyun Lee, Naeun Lee, Jaeyeon Kang, Minjung Shin, Seogkyu Jeon, Kibeom Hong.</span>
+
+          <span>The Forty-First AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, Feb. 2027.</span>
+
+          <span>Acceptance rate: 13.2%</span>
+
         </div>
+
       </div>
+
+      <div class="pub-item" data-project=""Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation"">
+
+        <div style="margin-bottom:8px;">
+
+          <span class="pub-badge">IPIU 2026</span>
+
+        </div>
+
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+
+          <h3 class="pub-title" style="margin:0;">"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation"</h3>
+
+          <a href="asset/IPIU_2026_ADAM.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
+
+          <a href="asset/IPIU_Poster.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">Poster ↗</a>
+
+        </div>
+
+        <div class="pub-meta">
+
+          <span>Soyun Lee, Chaewon Park, Kibeom Hong. (38th Workshop on Image Processing and Image Understanding). Jeju, Feb 2026.</span>
+
+        </div>
+
+      </div>
+
     </div>
 
     <div style="margin-top:28px;">
+
       <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Lab Seminars</p>
+
       <div style="display:flex;flex-direction:column;gap:8px;">
+
         <div style="display:flex;gap:16px;align-items:baseline;">
+
           <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:80px;">May 2026</span>
+
           <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+
             <span style="font-size:13.5px;">"FlowEdit: Inversion-Free Text-Based Editing Using Pre-Trained Flow Models"</span>
+
             <a href="asset/Lab_Seminar_FlowEdit.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
+
           </div>
+
         </div>
+
         <div style="display:flex;gap:16px;align-items:baseline;">
+
           <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:80px;">Mar 2026</span>
+
           <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+
             <span style="font-size:13.5px;">"Flow Matching for Generative Models"</span>
+
             <a href="asset/Lab_Seminar_Flow Matching.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
+
           </div>
+
         </div>
+
         <div style="display:flex;gap:16px;align-items:baseline;">
+
           <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:80px;">Dec 2025</span>
+
           <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+
             <span style="font-size:13.5px;">"Plug-and-Play Diffusion Features for Text-Driven Image-to-Image Translation"</span>
+
             <a href="asset/Lab_Seminar_PNP.pdf" target="_blank" style="display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:#852936;text-decoration:none;border-bottom:1px solid #fde8ec;padding-bottom:1px;">PDF ↗</a>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
+
   </section>
 
 </main>
 
 <footer>
+
   <span class="footer-name">Soyun Lee</span>
-  <span class="footer-note">synuolee@kaist.ac.kr &nbsp;·&nbsp; Seoul, KR</span>
+
+  <span class="footer-note">synuolee@kaist.ac.kr  ·  Seoul, KR</span>
+
 </footer>
 
 <!-- MODAL -->
+
 <div class="modal-overlay" id="modalOverlay">
+
   <div class="modal" id="modal">
+
     <div class="modal-header">
+
       <button class="modal-close" id="modalClose">✕</button>
+
       <div class="modal-tag-row" id="modalTags"></div>
+
       <h2 class="modal-title" id="modalTitle"></h2>
+
       <div class="modal-meta" id="modalMeta"></div>
+
     </div>
+
     <div class="modal-body" id="modalBody"></div>
+
   </div>
+
 </div>
 
 <script>
+
 const projects = {
-  "\"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation\"": {
-    type: "Research", date: "Nov 2025 – Feb 2026", memo: "IPIU 2026 · 1st Author",
-    images: ["image/IPIU.png"],
-    overview: "Existing frequency-based image editing methods preserve structural layout by anchoring low-frequency components — but this inadvertently <em>locks</em> global appearance (color, lighting, style), since these are also low-frequency signals. We propose <strong>ADAM (Appearance-aware Decoupled Amplitude Manipulation)</strong>, a zero-shot, training-free framework that resolves this conflict.<br><br>ADAM introduces a <strong>three-band spectral partitioning</strong> strategy: the low-frequency band governs global appearance, a \"donut-shaped\" mid-frequency band anchors structural boundaries, and the high-frequency band handles fine texture. Within the low-frequency band, ADAM decouples amplitude from phase — the conditional amplitude injects target appearance (color, style), while the unconditional phase retains the source geometric layout. This enables disentangled control over appearance and structure without any mask or inversion.",
-    tasks: [
-      "Identified and formalized the core limitation of binary high-pass filtering in frequency-aware editing (appearance locking)",
-      "Designed the three-band spectral partitioning strategy and the Amplitude-Phase Decoupling (AMP) mechanism",
-      "Curated specialized Appearance Splits from LoMoE and OIR benchmarks for global attribute evaluation",
-      "Conducted the full experimental pipeline: implementation, ablation studies, quantitative & qualitative evaluation (CLIP Score, LPIPS on Appearance Test Set and PIE-Bench)"
-    ],
-    pdfs: [
-      { label: "Paper ↗", url: "asset/IPIU_2026_ADAM.pdf" },
-      { label: "Poster ↗", url: "asset/IPIU_Poster.pdf" }
-    ],
-    url: "https://github.com/synuo/AIVISIONLAB/tree/main/ADAM"
-  },
-  "\"BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing\"": {
-    type: "Research", date: "Oct 2025 – Mar 2026", memo: "Preprint · 2nd Author",
-    images: ["image/BindEdit_overview.png"],
-    overview: "Real-world images contain multiple objects requiring simultaneous editing, but existing methods fail due to <strong>attention leakage</strong>. BindEdit identifies two distinct failure modes:<br><br><strong>Edit-Token Leakage</strong> — target tokens activate across unintended spatial regions, causing identity blending across objects.<br><strong>Source Dominance Leakage</strong> — residual source token attention suppresses target signals within editable regions.<br><br>BindEdit resolves both within a <strong>single diffusion trajectory</strong> via three losses: Attention Binding Guidance (L_bind) enforces semantic binding and instance-level separation; Source Suppression Guidance (L_supp) rebalances cross-attention to suppress source dominance; Region Fidelity (L_fidelity) consolidates scattered attention into a coherent distribution. Achieves highest CLIP-image scores across all benchmarks and 61.47% overall user preference.",
-    tasks: [
-      "Participated in experimental pipeline including quantitative evaluation and extended Multi-Object benchmark",
-      "Contributed to constructing Multi-Bench, a comprehensive multi-object editing benchmark comprising 238 images uniformly covering 1–5+ simultaneous edit targets across diverse object categories and spatial layouts"
-    ],
+
+  "FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing": {
+
+    type: "Research", date: "Feb 2027", memo: "AAAI 2027 · 1st Author",
+
+    images: ["image/FCEdit_teaser.pdf"],
+
+    overview: "FCEdit is a source-consistent, inversion-free framework for rectified-flow image editing. It combines Frequency-wise Correction (FWC) and Soft Gate Decomposition (SGD) to preserve source structure and background while applying text-guided edits.",
+
     pdfs: [],
+
+    url: "https\://arxiv.org/abs/2611.37258"
+
+  },
+
+  "\"Freeing Appearance in Frequency-Aware Image Editing with Amplitude Manipulation\"": {
+
+    type: "Research", date: "Nov 2025 – Feb 2026", memo: "IPIU 2026 · 1st Author",
+
+    images: ["image/IPIU.png"],
+
+    overview: "Existing frequency-based image editing methods preserve structural layout by anchoring low-frequency components — but this inadvertently <em>locks</em> global appearance (color, lighting, style), since these are also low-frequency signals. We propose <strong>ADAM (Appearance-aware Decoupled Amplitude Manipulation)</strong>, a zero-shot, training-free framework that resolves this conflict.<br><br>ADAM introduces a <strong>three-band spectral partitioning</strong> strategy: the low-frequency band governs global appearance, a \"donut-shaped\" mid-frequency band anchors structural boundaries, and the high-frequency band handles fine texture. Within the low-frequency band, ADAM decouples amplitude from phase — the conditional amplitude injects target appearance (color, style), while the unconditional phase retains the source geometric layout. This enables disentangled control over appearance and structure without any mask or inversion.",
+
+    tasks: [
+
+      "Identified and formalized the core limitation of binary high-pass filtering in frequency-aware editing (appearance locking)",
+
+      "Designed the three-band spectral partitioning strategy and the Amplitude-Phase Decoupling (AMP) mechanism",
+
+      "Curated specialized Appearance Splits from LoMoE and OIR benchmarks for global attribute evaluation",
+
+      "Conducted the full experimental pipeline: implementation, ablation studies, quantitative & qualitative evaluation (CLIP Score, LPIPS on Appearance Test Set and PIE-Bench)"
+
+    ],
+
+    pdfs: [
+
+      { label: "Paper ↗", url: "asset/IPIU_2026_ADAM.pdf" },
+
+      { label: "Poster ↗", url: "asset/IPIU_Poster.pdf" }
+
+    ]
+
+  },
+
+  "\"BindEdit: Taming Attention Leakage for Precise Multi-Object Image Editing\"": {
+
+    type: "Research", date: "Oct 2025 – Mar 2026", memo: "AAAI 2027 · 2nd Author",
+
+    images: ["image/BindEdit_teaser.pdf"],
+
+    overview: "Real-world images contain multiple objects requiring simultaneous editing, but existing methods fail due to <strong>attention leakage</strong>. BindEdit identifies two distinct failure modes:<br><br><strong>Edit-Token Leakage</strong> — target tokens activate across unintended spatial regions, causing identity blending across objects.<br><strong>Source Dominance Leakage</strong> — residual source token attention suppresses target signals within editable regions.<br><br>BindEdit resolves both within a <strong>single diffusion trajectory</strong> via three losses: Attention Binding Guidance (L_bind) enforces semantic binding and instance-level separation; Source Suppression Guidance (L_supp) rebalances cross-attention to suppress source dominance; Region Fidelity (L_fidelity) consolidates scattered attention into a coherent distribution. Achieves highest CLIP-image scores across all benchmarks and 61.47% overall user preference.",
+
+    tasks: [
+
+      "Participated in experimental pipeline including quantitative evaluation and extended Multi-Object benchmark",
+
+      "Contributed to constructing Multi-Bench, a comprehensive multi-object editing benchmark comprising 238 images uniformly covering 1–5+ simultaneous edit targets across diverse object categories and spatial layouts"
+
+    ],
+
+    pdfs: [],
+
     url: "https://arxiv.org/abs/2606.18906"
+
   }
+
 };
 
 // Modal
+
 const overlay = document.getElementById('modalOverlay');
+
 const modalClose = document.getElementById('modalClose');
+
 const pubItems = document.querySelectorAll('.pub-item[data-project]');
 
 const tagColorMap = { Research: 'tag-Research' };
+
 const tagLabelMap = { Research: 'Research' };
 
 function openModal(name) {
+
   const p = projects[name];
+
   if (!p) return;
 
   document.getElementById('modalTags').innerHTML =
+
     `<span class="tag ${tagColorMap[p.type]}">${tagLabelMap[p.type]}</span>`;
+
   document.getElementById('modalTitle').textContent = name;
 
   let meta = '';
+
   if (p.date) meta += `<span>${p.date}</span>`;
+
   if (p.memo) meta += `<span>${p.memo}</span>`;
+
   document.getElementById('modalMeta').innerHTML = meta;
 
   let body = '';
 
   if (p.images && p.images.length > 0) {
+
     body += `<div class="modal-section">
+
       ${p.images.map(src => `<img src="${src}" style="width:100%;border-radius:2px;margin-bottom:10px;border:1px solid var(--border);" />`).join('')}
+
     </div>`;
+
   }
 
   if (p.overview) {
+
     body += `<div class="modal-section">
+
       <p class="modal-section-title">Overview</p>
+
       <p>${p.overview}</p>
+
     </div>`;
+
   }
 
   if (p.url || (p.pdfs && p.pdfs.length > 0)) {
+
     body += `<div class="modal-section">
+
       <p class="modal-section-title">Links</p>
+
       <div class="modal-link-list">
+
         ${p.url ? `<a href="${p.url}" target="_blank" class="modal-link">${p.url.includes('arxiv') ? 'arXiv ↗' : 'GitHub ↗'}</a>` : ''}
+
         ${p.pdfs && p.pdfs.length > 0 ? p.pdfs.map(pdf => `<a href="${pdf.url}" target="_blank" class="modal-link">${pdf.label}</a>`).join('') : ''}
+
       </div>
+
     </div>`;
+
   }
 
   if (p.tasks && p.tasks.length > 0) {
+
     body += `<div class="modal-section">
+
       <p class="modal-section-title">Key Contributions</p>
+
       <ul>${p.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+
     </div>`;
+
   }
 
   document.getElementById('modalBody').innerHTML = body;
+
   overlay.classList.add('open');
+
   document.body.style.overflow = 'hidden';
+
 }
 
 function closeModal() {
+
   overlay.classList.remove('open');
+
   document.body.style.overflow = '';
+
 }
 
 pubItems.forEach(item => {
+
   item.addEventListener('click', e => {
+
     if (e.target.tagName === 'A') return; // let PDF/arXiv links behave normally
+
     openModal(item.dataset.project);
+
   });
+
 });
 
 modalClose.addEventListener('click', closeModal);
+
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
 </script>
 
 </body>
+
 </html>
