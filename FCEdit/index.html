@@ -1,477 +1,311 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FCEdit · AAAI 2027</title>
-  <meta name="description" content="FCEdit calibrates endpoint correction across time, frequency, and space for source-consistent, inversion-free rectified-flow image editing. AAAI 2027." />
-  <meta name="theme-color" content="#ffffff" />
-  <meta property="og:title" content="FCEdit · AAAI 2027" />
-  <meta property="og:description" content="Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/og-image.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ink: #18181b;
-      --ink-2: #3f3f46;
-      --muted: #71717a;
-      --line: #e4e4e7;
-      --link: #2563eb;
-      --paper: #ffffff;
-      --card: #ffffff;
-      --accent: #e5602a;      /* FCEdit orange (Fig. 1 label) */
-      --violet: #6a3df0;      /* frequency-wise mesh */
-      --violet-soft: #efe9ff;
-      --sky: #2f86d6;
-      --radius: 18px;
-      --shadow: 0 0 0 1px var(--line);
-      --serif: "Noto Sans", system-ui, sans-serif;
-      --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --max: 1040px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-    main p a, footer a, figcaption a { color: var(--link); text-decoration: underline dashed; text-underline-offset: 4px; }
-    main p a:hover, footer a:hover { text-decoration-style: solid; color: #1e3a8a; }
-    sup { line-height: 0; }
-    .skip-link { position: absolute; left: -999px; top: 8px; background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 8px; z-index: 100; }
-    .skip-link:focus { left: 8px; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FCEdit | AAAI 2027</title>
+  <meta name="description" content="FCEdit is an inversion-free image editing framework for rectified-flow models that calibrates source-consistency correction across time and frequency. AAAI 2027.">
+  <meta name="keywords" content="FCEdit, image editing, rectified flow, inversion-free editing, Wiener filter, diffusion models">
 
-    /* ---------- nav ---------- */
-    .site-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 14px clamp(16px, 4vw, 40px); transition: background .25s, box-shadow .25s; color: var(--ink); background: #fff; }
-    .site-nav.scrolled { background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
-    .brand-mark { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 210deg, var(--violet), #d946ef, var(--accent), var(--violet)); box-shadow: inset 0 0 0 5px rgba(255,255,255,.55); }
-    .nav-links { display: flex; gap: clamp(10px, 2.4vw, 28px); font-size: 14px; }
-    .nav-links a { text-decoration: none; opacity: .78; transition: opacity .2s; }
-    .nav-links a:hover { opacity: 1; }
+  <!-- Link previews. If the page moves, change these addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing">
+  <meta property="og:description" content="FCEdit is an inversion-free image editing framework for rectified-flow models that calibrates source-consistency correction across time and frequency. AAAI 2027.">
+  <meta property="og:url" content="https://synuo.github.io/FCEdit/">
+  <meta property="og:image" content="https://synuo.github.io/FCEdit/static/images/social_preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing">
+  <meta name="twitter:description" content="FCEdit is an inversion-free image editing framework for rectified-flow models that calibrates source-consistency correction across time and frequency. AAAI 2027.">
+  <meta name="twitter:image" content="https://synuo.github.io/FCEdit/static/images/social_preview.jpg">
 
-    /* ---------- hero ---------- */
-    .hero { position: relative; background: #fff; color: var(--ink); overflow: hidden; padding: 120px clamp(16px, 4vw, 40px) 0; }
-    .hero-content { position: relative; max-width: 980px; margin: 0 auto; text-align: center; }
-    .eyebrow { margin: 0 0 18px; font-size: 18px; color: var(--muted); }
-    h1 { margin: 0 auto; max-width: 860px; font-size: clamp(30px, 4.4vw, 46px); font-weight: 500; line-height: 1.22; letter-spacing: -.01em; }
-    .authors { margin: 30px auto 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; font-size: 20px; font-weight: 400; }
-    .authors sup { font-size: 13px; color: var(--muted); margin-left: 1px; }
-    .affiliations { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 6px 0 2px; color: var(--ink-2); font-size: 17px; }
-    .affiliations sup { color: var(--muted); margin-right: 2px; }
-    .author-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 46px; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; transition: transform .2s, background .2s; }
-    .pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .pill-light { background: #27272a; color: #fff; }
-    .pill-light:hover { transform: translateY(-2px); }
-    .pill-disabled { background: #fff; color: var(--muted); border: 1px solid var(--line); cursor: not-allowed; }
-    .pill-disabled em { font-style: normal; font-weight: 500; font-size: 12px; opacity: .8; }
-    .arxiv-icon { font-family: var(--serif); font-size: 19px; line-height: 1; font-style: italic; color: #ff8a80; }
-    .hero-teaser { position: relative; max-width: 940px; margin: 0 auto; padding: 8px 0 0; color: var(--ink); }
-    .hero-teaser img { width: 100%; height: auto; }
-    .hero-teaser figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: left; line-height: 1.55; }
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing">
+  <meta name="citation_author" content="Lee, Soyun">
+  <meta name="citation_author" content="Park, Chaewon">
+  <meta name="citation_author" content="Lee, Sehwa">
+  <meta name="citation_author" content="Kim, Tae-Kyun">
+  <meta name="citation_author" content="Hong, Kibeom">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.37258">
 
-    /* ---------- sections ---------- */
-    .section { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 9vw, 110px) clamp(16px, 4vw, 40px); }
-    .band { background: #fff; border-top: 1px solid var(--line); }
-    .kicker { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    h2 { margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 30px); line-height: 1.3; letter-spacing: -.01em; }
-    h2 em { font-style: normal; color: inherit; }
-    h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.01em; }
-    .section-heading { margin-bottom: 32px; }
-    .section-heading.centered { text-align: left; }
-    .section-deck { max-width: 760px; margin: 12px 0 0; font-size: 17px; color: var(--ink-2); }
-    
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-    .no-js .reveal { opacity: 1; transform: none; }
-
-    .intro-grid > *, .results-grid > *, .citation-layout > * { min-width: 0; }
-    /* ---------- abstract ---------- */
-    .intro-grid { display: block; max-width: 820px; }
-    @media (max-width: 860px) { .intro-grid { grid-template-columns: 1fr; } }
-    .abstract-copy p { margin: 0 0 16px; color: var(--ink-2); font-size: 17px; text-align: justify; hyphens: auto; }
-    .abstract-copy .lead { font-size: 17px; line-height: 1.75; color: var(--ink-2); }
-    .abstract-copy strong { color: var(--ink); }
-
-
-
-    /* ---------- method ---------- */
-    .wide-figure { margin: 0 0 40px; }
-    .wide-figure img { width: 100%; height: auto; }
-    figcaption { font-size: 14.5px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
-    .method-text { max-width: 860px; }
-    .method-text p { margin: 0 0 6px; color: var(--ink-2); text-align: justify; hyphens: auto; }
-    .method-text h3 { margin: 36px 0 8px; font-size: 20px; }
-    .method-text .equation { margin: 10px 0 14px; }
-    @media (max-width: 640px) { .method-text p, .abstract-copy p { text-align: left; } }
-    .step-index { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 500; }
-    .equation { margin-top: 10px; overflow-x: auto; font-size: 15px; text-align: center; }
-    .equation math { font-size: 1.12em; }
-    .equation-note { font-size: 13.5px; color: var(--muted); margin-top: 8px !important; }
-
-
-    /* ---------- results ---------- */
-    .qual-figure { margin: 0 0 28px; }
-    .qual-title { margin: 0 0 8px; font-weight: 600; color: var(--ink); }
-    .fig-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 6px; }
-    .fig-grid .head { font-size: 13px; font-weight: 600; color: var(--ink-2); text-align: center; padding: 0 0 4px; line-height: 1.3; }
-    .fig-grid .head.ours { color: var(--ink); }
-    .fig-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-    .fig-grid .prompt { grid-column: 1 / -1; font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center; padding: 2px 0 10px; }
-    .flux-wrap { max-width: 67%; }
-    @media (max-width: 640px) { .flux-wrap { max-width: none; } .fig-grid .head { font-size: 10px; } }
-
-    .results-grid { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 48px; }
-    @media (max-width: 960px) { .results-grid { grid-template-columns: 1fr; } }
-    .table-card { }
-    .card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
-    .micro-label { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .best-badge { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--violet); white-space: nowrap; }
-    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-    th, td { padding: 9px 10px; text-align: right; white-space: nowrap; }
-    th:first-child, td:first-child { text-align: left; }
-    thead th { font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); vertical-align: bottom; }
-    thead tr.super th { border-bottom: 0; padding-bottom: 0; text-align: center; color: var(--ink-2); }
-    tbody td { border-bottom: 1px solid #f0eef4; color: var(--ink-2); }
-    tbody tr.group td { background: var(--paper); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; }
-    tbody tr.ours td { background: #fff5ef; color: var(--ink); }
-    tbody tr.ours td:first-child { font-weight: 700; color: var(--accent); }
-    td.best { font-weight: 700; color: var(--ink); }
-    td.second { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-    .inv { color: var(--muted); font-size: 13px; text-align: center !important; }
-    .table-note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
-
-
-
-
-    /* optional gallery (only shown if assets/hero-grid.png exists) */
-    .gallery-figure { margin: 0; }
-
-    /* ---------- citation ---------- */
-    .citation-section { background: #fff; color: var(--ink); max-width: none; border-top: 1px solid var(--line); }
-    .citation-layout { max-width: calc(var(--max) - 2 * clamp(16px, 4vw, 40px)); margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (max-width: 860px) { .citation-layout { grid-template-columns: 1fr; } }
-    .citation-section h2 em { color: inherit; }
-    .citation-section .section-deck { color: var(--ink-2); }
-    .code-block { position: relative; background: #f6f6f8; border-radius: 8px; padding: 20px 24px; }
-    .code-block pre { margin: 0; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; color: var(--ink); }
-    .copy-button { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .copy-button:hover { background: #ecebf1; }
-    .copy-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-
-    footer { background: #fff; color: var(--muted); border-top: 1px solid var(--line); padding: 28px clamp(16px, 4vw, 40px); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
-    footer .brand { color: var(--ink); }
-    footer p { margin: 6px 0 0; }
-  </style>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/katex/katex.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
 </head>
-<body class="no-js">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body>
 
-  <nav class="site-nav" aria-label="Primary">
-    <a class="brand" href="#top" aria-label="FCEdit home"><span class="brand-mark" aria-hidden="true"></span>FCEdit</a>
-    <div class="nav-links">
-      <a href="#abstract">Abstract</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#citation">BibTeX</a>
-    </div>
-  </nav>
+<nav class="page-nav" aria-label="Sections">
+  <a href="#abstract">Abstract</a>
+  <a href="#method">Method</a>
+  <a href="#results">Results</a>
+  <a href="#BibTeX">BibTeX</a>
+</nav>
 
-  <header class="hero" id="top">
-    <div class="hero-content">
-      <p class="eyebrow">AAAI 2027</p>
-      <h1>FCEdit: Frequency-Calibrated Endpoint Correction for Source-Consistent Inversion-Free Flow Editing</h1>
-
-      <div class="authors" aria-label="Authors">
-        <span>Soyun Lee<sup>1,2</sup></span>
-        <span>Chaewon Park<sup>1</sup></span>
-        <span>Sehwa Lee<sup>1</sup></span>
-        <span>Tae-Kyun Kim<sup>2,*</sup></span>
-        <span>Kibeom Hong<sup>1,*</sup></span>
+<main>
+<!-- Title, authors, links -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">FCEdit: Frequency-Calibrated Endpoint Correction for <span class="nowrap">Source-Consistent</span> <span class="nowrap">Inversion-Free</span> Flow Editing</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://synuo.github.io/" target="_blank" rel="noopener">Soyun Lee</a><sup>1,2</sup>,</span>
+        <span class="author-block">Chaewon Park<sup>1</sup>,</span>
+        <span class="author-block">Sehwa Lee<sup>1</sup>,</span>
+        <span class="author-block">Tae-Kyun Kim<sup>2*</sup>,</span>
+        <span class="author-block">Kibeom Hong<sup>1*</sup></span>
       </div>
-      <p class="affiliations">
-        <span><sup>1</sup>Sookmyung Women's University</span>
-        <span><sup>2</sup>KAIST</span>
-      </p>
-      <p class="author-note"><sup>*</sup>Corresponding authors</p>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><sup>1</sup>Sookmyung Women's University,</span>
+        <span class="author-block"><sup>2</sup>KAIST</span>
+      </div>
+      <p class="publication-venue">AAAI 2027</p>
+      <p class="eql-cntrb"><sup>*</sup>Corresponding authors</p>
 
-      <div class="hero-actions" aria-label="Project links">
-        <a class="pill pill-light" href="https://arxiv.org/pdf/2611.37258v1" target="_blank" rel="noreferrer">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h6M9 17h6" /></svg>
-          Paper
-        </a>
-        <a class="pill pill-light" href="https://arxiv.org/abs/2611.37258v1" target="_blank" rel="noreferrer">
-          <span class="arxiv-icon" aria-hidden="true">χ</span>
-          arXiv
-        </a>
-        <span class="pill pill-disabled" aria-disabled="true" title="Code will be released soon">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14" /></svg>
-          Code <em>coming soon</em>
+      <div class="publication-links">
+        <span class="link-block">
+          <a href="https://arxiv.org/pdf/2611.37258" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg></span><span>Paper</span>
+          </a>
         </span>
-        <a class="pill pill-light" href="#citation">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z" /></svg>
-          BibTeX
-        </a>
+        <span class="link-block">
+          <a href="https://arxiv.org/abs/2611.37258" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M62.258 8.006a22.22 22.22 0 0 0-20.929 13.448c-3.404 8.169-.96 13.898 6.506 24.59c10.935 16.09 122.178 149.673 122.178 149.673l-24.619 23.038c-20.74 20.735-21.632 48.566-2.34 67.852l28.663 27.3l-79.976 98.235c-6.21 6.614-10.053 18.221-6.585 26.552a22.7 22.7 0 0 0 21.21 14.06a20.23 20.23 0 0 0 15.249-7.536l95.122-88.437L363.33 496.39a27.14 27.14 0 0 0 18.418 7.61a25.3 25.3 0 0 0 7.335-1.108a27.66 27.66 0 0 0 18.4-18.99a25.6 25.6 0 0 0-6.481-23.69L272.219 305.195l23.062-21.443c17.198-15.504 17.29-42.455.197-58.076l-25.257-24.228L357.417 98.46l.115-.133l.103-.14c7.793-10.123 11.52-17.92 7.502-27.806a36.17 36.17 0 0 0-23.647-18.37a24 24 0 0 0-3.166-.212l-.006.018a28.52 28.52 0 0 0-18.252 8.123l-.203.166l-.19.173L218.6 151.925L79.261 18.253S70.995 8.213 62.258 8.006m276.06 51.214q1.115.004 2.22.148a29.3 29.3 0 0 1 17.719 13.81c2.246 5.523 1.554 10.01-6.506 20.484L264.861 196.3l-40.882-39.22l100.68-91.304a21.77 21.77 0 0 1 13.66-6.536zM175.077 201.127L395.19 464.872c4.32 5.408 7.02 10.818 5.18 16.914a20.25 20.25 0 0 1-13.463 14.037a17.6 17.6 0 0 1-5.17.784a19.8 19.8 0 0 1-13.293-5.56l-220.15-209.694c-17.317-17.316-14.698-40.33 2.158-57.186z"/></svg></span><span>arXiv</span>
+          </a>
+        </span>
+        <!-- When the code is public, turn this into a link like the two above. -->
+        <span class="link-block">
+          <span class="button is-normal is-rounded is-static">
+            <span class="icon"><svg viewBox="0 0 496 512" aria-hidden="true"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span><span>Code (coming soon)</span>
+          </span>
+        </span>
       </div>
     </div>
+  </div>
+</section>
 
-    <figure class="hero-teaser">
-      <img src="assets/teaser.webp" width="1456" height="512" alt="Frequency-wise endpoint correction: a cat wearing a pink hat is edited into a tiger wearing a pink hat. FCEdit applies correction that varies across time and frequency, whereas FlowAlign uses uniform correction and FlowEdit none." />
-      <figcaption>
-        Along the inversion-free editing trajectory, FlowEdit realizes the edit but drifts from the source, and FlowAlign's fixed-strength correction can suppress the intended change. FCEdit calibrates the correction across timesteps and frequencies with a Wiener gain, turning the cat into a tiger while keeping the pink hat and the background.
-      </figcaption>
-    </figure>
-  </header>
-
-  <main id="main">
-    <!-- ================= ABSTRACT ================= -->
-    <section class="section" id="abstract">
-      <div class="section-heading reveal">
-        <h2>Abstract</h2>
-      </div>
-      <div class="intro-grid">
-        <div class="abstract-copy reveal">
-          <p class="lead">
-            Inversion-free text-guided editing with pretrained rectified-flow models changes real images without costly inversion or image-specific optimization. However, errors that accumulate along the sampling trajectory make preserved content drift away from the original image.
-          </p>
-          <p>
-            Existing remedies counter this drift with a constant or time-scheduled <em>scalar</em> correction. They treat every frequency component as equally reliable, which locks editing into a rigid trade-off between source fidelity and editability.
-          </p>
-          <p>
-            <strong>FCEdit</strong> calibrates this endpoint correction across <strong>time</strong>, <strong>frequency</strong>, and <strong>space</strong>. A closed-form Wiener gain, built from a spectral prior on the latent and an uncertainty model of the learned flow, decides how far each frequency component of the correction should be trusted, and it recovers prior scalar schedules as frequency-flat special cases. An energy-guided soft decomposition then allocates editing and correction signals without external masks or extra network evaluations.
-          </p>
-          <p>
-            On PIE-Bench, FCEdit substantially improves source consistency while keeping editability competitive, reducing background LPIPS by 12% relative to the strongest baseline. It is also the most preferred method in a human study.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= METHOD ================= -->
-    <div class="band">
-    <section class="section" id="method">
-      <div class="section-heading centered reveal">
-        <h2>Method</h2>
-        <p class="section-deck">FCEdit makes the source-consistency correction selective across time, frequency, and space.</p>
-      </div>
-
-      <figure class="wide-figure reveal">
-        <img src="assets/method.webp" width="2405" height="785" loading="lazy" alt="Overview of FCEdit: (a) the inversion-free editing trajectory with source and target velocities, (b) frequency-calibrated endpoint correction via FFT, Wiener gain, and inverse FFT, (c) energy-guided soft decomposition producing a spatial gate." />
-        <figcaption>Overview of FCEdit: (a) inversion-free editing trajectory, (b) frequency-calibrated endpoint correction, (c) energy-guided soft decomposition.</figcaption>
-      </figure>
-
-      <div class="method-text">
-        <p>
-          FCEdit follows the direct, inversion-free editing trajectory of FlowEdit. At each active timestep, the source and target states share the same noise, and the difference of their guided velocities gives the editing proposal
-        </p>
-        <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>u</mi><mi>i</mi><mtext>edit</mtext></msubsup><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub><mrow><mo fence="true">(</mo><msubsup><mover accent="true"><mi>v</mi><mo>~</mo></mover><mi>i</mi><mtext>tar</mtext></msubsup><mo>−</mo><msubsup><mover accent="true"><mi>v</mi><mo>~</mo></mover><mi>i</mi><mtext>src</mtext></msubsup><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">u^{\text{edit}}_i=\Delta t_i\left(\tilde v^{\text{tar}}_i-\tilde v^{\text{src}}_i\right).</annotation></semantics></math></span></div>
-        <p>
-          Errors accumulated along this trajectory make preserved content drift from the source. Building on FlowAlign, we measure this drift with the discrepancy between the source and target clean-endpoint estimates,
-        </p>
-        <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true">(</mo><msubsup><mi>z</mi><mi>i</mi><mtext>src</mtext></msubsup><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mrow><mtext>src</mtext><mo separator="true">,</mo><mi>c</mi></mrow></msubsup><mo fence="true">)</mo></mrow><mo>−</mo><mrow><mo fence="true">(</mo><msubsup><mi>z</mi><mi>i</mi><mtext>tar</mtext></msubsup><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><msubsup><mover accent="true"><mi>v</mi><mo>~</mo></mover><mi>i</mi><mtext>tar</mtext></msubsup><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\delta_i=\left(z^{\text{src}}_i-t_i v^{\text{src},c}_i\right)-\left(z^{\text{tar}}_i-t_i\tilde v^{\text{tar}}_i\right).</annotation></semantics></math></span></div>
-
-        <h3>Frequency-Wise Wiener Correction</h3>
-        <p>
-          The discrepancy mixes a source-restoring signal with endpoint-prediction error, and their relative power varies across timesteps and frequencies. We therefore treat correction as an estimation problem: the linear MMSE estimate of the restoring signal is the Wiener gain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mo>⋆</mo></msup><mo>=</mo><msub><mi>P</mi><mi>r</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mi>r</mi></msub><mo>+</mo><msub><mi>P</mi><mi>e</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">W^\star=P_r/(P_r+P_e)</annotation></semantics></math></span>. Modeling the signal power with a power-law spectral prior <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>β</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_\beta(f)</annotation></semantics></math></span> on the latent and the error power with a learned-flow uncertainty model gives the closed-form time–frequency gain
-        </p>
-        <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi>β</mi><mo separator="true">,</mo><mi>ϕ</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mtext> </mtext><msub><mi>S</mi><mi>β</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mtext> </mtext><msub><mi>S</mi><mi>β</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>n</mi><mn>0</mn></msub><mtext> </mtext><msup><mi>t</mi><mi>τ</mi></msup><mtext> </mtext><mi>r</mi><mo stretchy="false">(</mo><mi>f</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mi>ν</mi></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msubsup><mi>u</mi><mi>i</mi><mtext>corr</mtext></msubsup><mo>=</mo><mi>α</mi><mtext> </mtext><msup><mi mathvariant="script">F</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mrow><mo fence="true">{</mo><mfrac><mrow><msub><mi>W</mi><mrow><mi>β</mi><mo separator="true">,</mo><mi>ϕ</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><msub><mi>C</mi><mi>W</mi></msub></mfrac><mtext> </mtext><mi mathvariant="script">F</mi><mo stretchy="false">{</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false">}</mo><mo fence="true">}</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">W_{\beta,\phi}(t,f)=\frac{(1-t)^2\,S_\beta(f)}{(1-t)^2\,S_\beta(f)+n_0\,t^{\tau}\,r(f)^{-\nu}},\qquad u^{\text{corr}}_i=\alpha\,\mathcal{F}^{-1}\!\left\{\frac{W_{\beta,\phi}(t_i,f)}{C_W}\,\mathcal{F}\{\delta_i\}\right\}.</annotation></semantics></math></span></div>
-        <p>
-          The gain keeps reliable low-frequency structure and attenuates uncertain high-frequency responses. The constant and time-only schedules of prior work are its frequency-flat special cases.
-        </p>
-
-        <h3>Energy-Guided Soft Gate Decomposition</h3>
-        <p>
-          The Wiener correction is spatially uniform, but an edit is local. We treat editing and correction as competing local proposals and weigh them by their energies: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>i</mi><mtext>edit</mtext></msubsup></mrow><annotation encoding="application/x-tex">E^{\text{edit}}_i</annotation></semantics></math></span>, the RMS of the target velocity orthogonal to the source velocity, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>i</mi><mtext>corr</mtext></msubsup></mrow><annotation encoding="application/x-tex">E^{\text{corr}}_i</annotation></semantics></math></span>, the RMS of the filtered discrepancy. The resulting soft gate and update are
-        </p>
-        <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mfrac><msubsup><mi>E</mi><mi>i</mi><mtext>edit</mtext></msubsup><mrow><msubsup><mi>E</mi><mi>i</mi><mtext>edit</mtext></msubsup><mo>+</mo><mi>α</mi><msubsup><mi>E</mi><mi>i</mi><mtext>corr</mtext></msubsup><mo>+</mo><mi>ε</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msubsup><mi>Z</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mtext>edit</mtext></msubsup><mo>=</mo><msubsup><mi>Z</mi><mi>i</mi><mtext>edit</mtext></msubsup><mo>+</mo><msub><mi>G</mi><mi>i</mi></msub><mo>⊙</mo><msubsup><mi>u</mi><mi>i</mi><mtext>edit</mtext></msubsup><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>⊙</mo><msubsup><mi>u</mi><mi>i</mi><mtext>corr</mtext></msubsup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">G_i=\frac{E^{\text{edit}}_i}{E^{\text{edit}}_i+\alpha E^{\text{corr}}_i+\varepsilon},\qquad Z^{\text{edit}}_{i-1}=Z^{\text{edit}}_i+G_i\odot u^{\text{edit}}_i+(1-G_i)\odot u^{\text{corr}}_i.</annotation></semantics></math></span></div>
-        <p>
-          The gate keeps strong target-directed updates where editing evidence dominates and applies the source-restoring correction elsewhere, with no external mask, auxiliary network, or extra network evaluation.
-        </p>
-      </div>
-    </section>
+<!-- Teaser: Figure 1 -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/teaser.webp" width="1901" height="838" alt="A cat wearing a pink hat is edited into a tiger wearing a pink hat. FCEdit applies a correction that varies over time and frequency, FlowAlign a uniform one, and FlowEdit none.">
+      <p class="figure-caption">
+        <strong>Frequency-wise endpoint correction for source-consistent image editing.</strong>
+        Along the inversion-free editing trajectory, FlowEdit enables semantic changes but can drift from the source. FlowAlign reduces this drift with endpoint correction, but its fixed strength can also suppress intended edits. FCEdit calibrates the correction across timesteps and frequencies with the Wiener gain, better achieving the intended edit (<em>cat-to-tiger</em>) while preserving source details (<em>pink hat, background</em>).
+      </p>
     </div>
+  </div>
+</section>
 
-    <!-- ================= RESULTS ================= -->
-    <section class="section" id="results">
-      <div class="section-heading reveal">
-        <h2>Results</h2>
-        
-      </div>
-
-      <figure class="qual-figure reveal">
-        <p class="qual-title">Stable Diffusion 3.5</p>
-        <div class="fig-grid" style="--cols:6">
-          <div class="head">Source</div>
-          <div class="head ours">FCEdit (Ours)</div>
-          <div class="head">DRFS</div>
-          <div class="head">FIA-Edit</div>
-          <div class="head">FlowAlign</div>
-          <div class="head">FlowEdit</div>
-          <img src="assets/qual/sd35-goat-horse-source.jpg" loading="lazy" alt="Source: goat → horse" />
-          <img src="assets/qual/sd35-goat-horse-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): goat → horse" />
-          <img src="assets/qual/sd35-goat-horse-drfs.jpg" loading="lazy" alt="DRFS: goat → horse" />
-          <img src="assets/qual/sd35-goat-horse-fiaedit.jpg" loading="lazy" alt="FIA-Edit: goat → horse" />
-          <img src="assets/qual/sd35-goat-horse-flowalign.jpg" loading="lazy" alt="FlowAlign: goat → horse" />
-          <img src="assets/qual/sd35-goat-horse-flowedit.jpg" loading="lazy" alt="FlowEdit: goat → horse" />
-          <div class="prompt">goat → horse</div>
-          <img src="assets/qual/sd35-teacup-cake-source.jpg" loading="lazy" alt="Source: teacup → cake" />
-          <img src="assets/qual/sd35-teacup-cake-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): teacup → cake" />
-          <img src="assets/qual/sd35-teacup-cake-drfs.jpg" loading="lazy" alt="DRFS: teacup → cake" />
-          <img src="assets/qual/sd35-teacup-cake-fiaedit.jpg" loading="lazy" alt="FIA-Edit: teacup → cake" />
-          <img src="assets/qual/sd35-teacup-cake-flowalign.jpg" loading="lazy" alt="FlowAlign: teacup → cake" />
-          <img src="assets/qual/sd35-teacup-cake-flowedit.jpg" loading="lazy" alt="FlowEdit: teacup → cake" />
-          <div class="prompt">teacup → cake</div>
-          <img src="assets/qual/sd35-round-square-source.jpg" loading="lazy" alt="Source: round → square" />
-          <img src="assets/qual/sd35-round-square-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): round → square" />
-          <img src="assets/qual/sd35-round-square-drfs.jpg" loading="lazy" alt="DRFS: round → square" />
-          <img src="assets/qual/sd35-round-square-fiaedit.jpg" loading="lazy" alt="FIA-Edit: round → square" />
-          <img src="assets/qual/sd35-round-square-flowalign.jpg" loading="lazy" alt="FlowAlign: round → square" />
-          <img src="assets/qual/sd35-round-square-flowedit.jpg" loading="lazy" alt="FlowEdit: round → square" />
-          <div class="prompt">round → square</div>
-          <img src="assets/qual/sd35-cat-yarnball-source.jpg" loading="lazy" alt="Source: black and white cat → pink yarn ball" />
-          <img src="assets/qual/sd35-cat-yarnball-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): black and white cat → pink yarn ball" />
-          <img src="assets/qual/sd35-cat-yarnball-drfs.jpg" loading="lazy" alt="DRFS: black and white cat → pink yarn ball" />
-          <img src="assets/qual/sd35-cat-yarnball-fiaedit.jpg" loading="lazy" alt="FIA-Edit: black and white cat → pink yarn ball" />
-          <img src="assets/qual/sd35-cat-yarnball-flowalign.jpg" loading="lazy" alt="FlowAlign: black and white cat → pink yarn ball" />
-          <img src="assets/qual/sd35-cat-yarnball-flowedit.jpg" loading="lazy" alt="FlowEdit: black and white cat → pink yarn ball" />
-          <div class="prompt">black and white cat → pink yarn ball</div>
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Inversion-free text-guided image editing with pretrained rectified-flow models modifies real images without costly inversion or image-specific optimization. However, errors accumulated along the sampling trajectory cause preserved content to drift from the original image. Existing remedies mitigate this drift with a constant or time-scheduled scalar correction, treating every frequency component as equally reliable, which locks editing into a rigid trade-off between source fidelity and editability. We propose <strong>FCEdit</strong>, an inversion-free editing framework that calibrates this endpoint correction across time and frequency. A closed-form Wiener gain, built from a spectral prior on the latent and an uncertainty model of the learned flow, determines how far each frequency component of the correction should be trusted. This gain recovers prior scalar schedules as frequency-flat special cases. An energy-guided soft decomposition further allocates editing and correction signals without external masks or extra network evaluations. On PIE-Bench, FCEdit substantially improves source consistency while maintaining competitive editability, reducing background LPIPS by 12% relative to the strongest baseline. It is also the most preferred method in a human study.
+          </p>
         </div>
-      </figure>
-      <figure class="qual-figure flux-wrap reveal">
-        <p class="qual-title">FLUX.1-dev</p>
-        <div class="fig-grid" style="--cols:4">
-          <div class="head">Source</div>
-          <div class="head ours">FCEdit (Ours)</div>
-          <div class="head">FlowEdit</div>
-          <div class="head">RF-Inversion</div>
-          <img src="assets/qual/flux-dog-monkey-source.jpg" loading="lazy" alt="Source: dog → monkey" />
-          <img src="assets/qual/flux-dog-monkey-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): dog → monkey" />
-          <img src="assets/qual/flux-dog-monkey-flowedit.jpg" loading="lazy" alt="FlowEdit: dog → monkey" />
-          <img src="assets/qual/flux-dog-monkey-rfinv.jpg" loading="lazy" alt="RF-Inversion: dog → monkey" />
-          <div class="prompt">dog → monkey</div>
-          <img src="assets/qual/flux-rat-pig-source.jpg" loading="lazy" alt="Source: rat → pig" />
-          <img src="assets/qual/flux-rat-pig-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): rat → pig" />
-          <img src="assets/qual/flux-rat-pig-flowedit.jpg" loading="lazy" alt="FlowEdit: rat → pig" />
-          <img src="assets/qual/flux-rat-pig-rfinv.jpg" loading="lazy" alt="RF-Inversion: rat → pig" />
-          <div class="prompt">rat → pig</div>
-          <img src="assets/qual/flux-cup-candle-source.jpg" loading="lazy" alt="Source: cup → candle" />
-          <img src="assets/qual/flux-cup-candle-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): cup → candle" />
-          <img src="assets/qual/flux-cup-candle-flowedit.jpg" loading="lazy" alt="FlowEdit: cup → candle" />
-          <img src="assets/qual/flux-cup-candle-rfinv.jpg" loading="lazy" alt="RF-Inversion: cup → candle" />
-          <div class="prompt">cup → candle</div>
-          <img src="assets/qual/flux-bear-toy-source.jpg" loading="lazy" alt="Source: brown bear → knitted brown bear toy" />
-          <img src="assets/qual/flux-bear-toy-fcedit.jpg" loading="lazy" alt="FCEdit (Ours): brown bear → knitted brown bear toy" />
-          <img src="assets/qual/flux-bear-toy-flowedit.jpg" loading="lazy" alt="FlowEdit: brown bear → knitted brown bear toy" />
-          <img src="assets/qual/flux-bear-toy-rfinv.jpg" loading="lazy" alt="RF-Inversion: brown bear → knitted brown bear toy" />
-          <div class="prompt">brown bear → knitted brown bear toy</div>
-        </div>
-      </figure>
-      <p class="table-note" style="margin-top:12px">FCEdit edits the intended object while keeping nearby objects, scene composition, pose, and style.</p>
-
-      <div class="results-grid">
-        <article class="table-card reveal">
-          <div class="card-heading">
-            <div>
-              <p class="micro-label">PIE-Bench · 700 images · 9 edit types</p>
-              <h3>Quantitative comparison</h3>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table id="main-table">
-              <thead>
-                <tr class="super">
-                  <th></th><th></th><th>Structure</th><th colspan="4">Background preservation</th><th colspan="2">CLIP similarity</th>
-                </tr>
-                <tr>
-                  <th>Method</th>
-                  <th class="inv" title="Inversion-free">Inv-F</th>
-                  <th data-dir="min">Dist. ×10³ ↓</th>
-                  <th data-dir="max">PSNR ↑</th>
-                  <th data-dir="min">LPIPS ×10³ ↓</th>
-                  <th data-dir="min">MSE ×10⁴ ↓</th>
-                  <th data-dir="max">SSIM ×10² ↑</th>
-                  <th data-dir="max">Whole ↑</th>
-                  <th data-dir="max">Edited ↑</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="group"><td colspan="9">Stable Diffusion 3.5</td></tr>
-                <tr class="ours"><td>FCEdit (Ours)</td><td class="inv">✓</td><td>10.14</td><td>27.35</td><td>48.40</td><td>29.49</td><td>90.03</td><td>26.95</td><td>23.26</td></tr>
-                <tr><td>FlowEdit</td><td class="inv">✓</td><td>23.45</td><td>23.24</td><td>93.51</td><td>69.90</td><td>85.12</td><td>26.80</td><td>23.69</td></tr>
-                <tr><td>FlowAlign</td><td class="inv">✓</td><td>31.15</td><td>24.60</td><td>64.61</td><td>48.99</td><td>86.76</td><td>25.70</td><td>22.40</td></tr>
-                <tr><td>FIA-Edit</td><td class="inv">✓</td><td>10.34</td><td>27.31</td><td>55.07</td><td>28.66</td><td>89.20</td><td>25.90</td><td>22.78</td></tr>
-                <tr><td>DRFS</td><td class="inv">✓</td><td>14.36</td><td>25.99</td><td>64.83</td><td>38.04</td><td>88.36</td><td>26.46</td><td>23.36</td></tr>
-              </tbody>
-              <tbody>
-                <tr class="group"><td colspan="9">FLUX.1-dev</td></tr>
-                <tr class="ours"><td>FCEdit (Ours)</td><td class="inv">✓</td><td>14.42</td><td>25.19</td><td>64.94</td><td>46.83</td><td>89.27</td><td>25.42</td><td>22.01</td></tr>
-                <tr><td>RF-Inversion</td><td class="inv">✗</td><td>64.45</td><td>17.65</td><td>249.99</td><td>231.18</td><td>64.68</td><td>25.23</td><td>22.84</td></tr>
-                <tr><td>FlowEdit</td><td class="inv">✓</td><td>28.36</td><td>21.95</td><td>108.45</td><td>95.39</td><td>84.14</td><td>26.18</td><td>22.89</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note"><strong>Bold</strong> = best and <u>underline</u> = second best within each backbone. All baselines use their officially recommended hyperparameters.</p>
-        </article>
-
-        <article class="table-card reveal">
-          <div class="card-heading">
-            <div>
-              <p class="micro-label">User study · 25 participants</p>
-              <h3>Human preference (%)</h3>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table id="pref-table">
-              <thead>
-                <tr><th>Method</th><th data-dir="max">Semantic alignment ↑</th><th data-dir="max">Source consistency ↑</th><th data-dir="max">Overall preference ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr class="ours"><td>FCEdit (Ours)</td><td>37.8</td><td>36.8</td><td>38.3</td></tr>
-                <tr><td>DRFS</td><td>18.8</td><td>18.8</td><td>17.0</td></tr>
-                <tr><td>FIA-Edit</td><td>15.3</td><td>21.2</td><td>15.5</td></tr>
-                <tr><td>FlowAlign</td><td>13.3</td><td>14.5</td><td>10.5</td></tr>
-                <tr><td>FlowEdit</td><td>24.7</td><td>16.3</td><td>20.8</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">Selection rate among five anonymized methods on SD3.5; up to two picks per criterion.</p>
-        </article>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- ================= OPTIONAL GALLERY ================= -->
-    <section class="section" id="gallery" hidden>
-      <div class="section-heading centered reveal">
-        <h2>More examples</h2>
-      </div>
-      <figure class="gallery-figure reveal">
-        <img id="gallery-img" src="assets/hero-grid.png" loading="lazy" alt="Additional FCEdit examples including object replacement, deletion, style transfer, and shape editing" />
-        <figcaption>Each pair shows the source on the left and the FCEdit result on the right.</figcaption>
-      </figure>
-    </section>
+<!-- Method: Figure 2 and a short write-up. Equations are LaTeX, rendered by KaTeX. -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <img src="static/images/method.webp" width="2405" height="785" loading="lazy" alt="Overview of FCEdit in three panels: the editing trajectory, the frequency-calibrated endpoint correction, and the energy-guided soft decomposition.">
+    <p class="figure-caption has-text-centered">
+      <strong>Overview of FCEdit.</strong> (a) Inversion-free editing trajectory. (b) Frequency-calibrated endpoint correction. (c) Energy-guided soft decomposition.
+    </p>
 
-    <!-- ================= CITATION ================= -->
-    <section class="section citation-section" id="citation">
-      <div class="citation-layout">
-        <div class="reveal">
-          <h2>Citation</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified method-text">
+          <p>
+            FCEdit follows the direct, inversion-free editing trajectory of FlowEdit. At each active timestep, the source and target states share the same noise, and the difference of their guided velocities gives the editing proposal
+          </p>
+          <div class="equation">
+            <div>\[ u^{\text{edit}}_i=\Delta t_i\left(\tilde v^{\text{tar}}_i-\tilde v^{\text{src}}_i\right). \]</div>
+          </div>
+          <p>
+            Errors accumulated along this trajectory make preserved content drift from the source. Building on FlowAlign, we measure this drift with the discrepancy between the source and target clean-endpoint estimates,
+          </p>
+          <div class="equation">
+            <div>\[ \delta_i=\left(z^{\text{src}}_i-t_i v^{\text{src},c}_i\right)-\left(z^{\text{tar}}_i-t_i\tilde v^{\text{tar}}_i\right). \]</div>
+          </div>
+
+          <h3 class="title is-4">Frequency-Wise Wiener Correction</h3>
+          <p>
+            The discrepancy mixes a source-restoring signal with endpoint-prediction error, and their relative power varies across timesteps and frequencies. We therefore treat correction as an estimation problem: the linear MMSE estimate of the restoring signal is the Wiener gain \(W^\star=P_r/(P_r+P_e)\). Modeling the signal power with a power-law spectral prior \(S_\beta(f)\) on the latent and the error power with a learned-flow uncertainty model gives the closed-form time&ndash;frequency gain and the correction proposal
+          </p>
+          <div class="equation">
+            <div>\[ W_{\beta,\phi}(t,f)=\frac{(1-t)^2\,S_\beta(f)}{(1-t)^2\,S_\beta(f)+n_0\,t^{\tau}\,r(f)^{-\nu}}, \]</div>
+            <div>\[ u^{\text{corr}}_i=\alpha\,\mathcal{F}^{-1}\!\left\{\frac{W_{\beta,\phi}(t_i,f)}{C_W}\,\mathcal{F}\{\delta_i\}\right\}. \]</div>
+          </div>
+          <p>
+            The gain keeps reliable low-frequency structure and attenuates uncertain high-frequency responses. The constant and time-only schedules of prior work are its frequency-flat special cases.
+          </p>
+
+          <h3 class="title is-4">Energy-Guided Soft Gate Decomposition</h3>
+          <p>
+            The Wiener correction is spatially uniform, but an edit is local. We treat editing and correction as competing local proposals and weigh them by their energies: \(E^{\text{edit}}_i\), the RMS of the target velocity orthogonal to the source velocity, and \(E^{\text{corr}}_i\), the RMS of the filtered discrepancy. The resulting soft gate and update are
+          </p>
+          <div class="equation">
+            <div>\[ G_i=\frac{E^{\text{edit}}_i}{E^{\text{edit}}_i+\alpha E^{\text{corr}}_i+\varepsilon}, \]</div>
+            <div>\[ Z^{\text{edit}}_{i-1}=Z^{\text{edit}}_i+G_i\odot u^{\text{edit}}_i+(1-G_i)\odot u^{\text{corr}}_i. \]</div>
+          </div>
+          <p>
+            The gate keeps strong target-directed updates where editing evidence dominates and applies the source-restoring correction elsewhere, with no external mask, auxiliary network, or extra network evaluation.
+          </p>
         </div>
-        <div class="code-block reveal">
-          <button class="copy-button" type="button" data-copy aria-label="Copy BibTeX citation">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h11v12H8zM5 16H4V4h11v1" /></svg>
-            <span>Copy</span>
-          </button>
-<pre><code id="bibtex">@inproceedings{2027fcedit,
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results: Figure 3, Table 1, Table 2 -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <h3 class="title is-4">Qualitative comparison</h3>
+    <h4 class="title is-6 backbone">Stable Diffusion 3.5</h4>
+    <div class="qual-row" style="--cols: 6">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/sd35-goat-horse-source.jpg" width="512" height="512" loading="lazy" alt="Source: goat to horse"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/sd35-goat-horse-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: goat to horse"></figure>
+              <figure><figcaption>DRFS</figcaption><img src="static/images/qual/sd35-goat-horse-drfs.jpg" width="512" height="512" loading="lazy" alt="DRFS: goat to horse"></figure>
+              <figure><figcaption>FIA-Edit</figcaption><img src="static/images/qual/sd35-goat-horse-fiaedit.jpg" width="512" height="512" loading="lazy" alt="FIA-Edit: goat to horse"></figure>
+              <figure><figcaption>FlowAlign</figcaption><img src="static/images/qual/sd35-goat-horse-flowalign.jpg" width="512" height="512" loading="lazy" alt="FlowAlign: goat to horse"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/sd35-goat-horse-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: goat to horse"></figure>
+    </div>
+            <p class="qual-prompt">goat &rarr; <span>horse</span></p>
+    <div class="qual-row" style="--cols: 6">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/sd35-teacup-cake-source.jpg" width="512" height="512" loading="lazy" alt="Source: teacup to cake"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/sd35-teacup-cake-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: teacup to cake"></figure>
+              <figure><figcaption>DRFS</figcaption><img src="static/images/qual/sd35-teacup-cake-drfs.jpg" width="512" height="512" loading="lazy" alt="DRFS: teacup to cake"></figure>
+              <figure><figcaption>FIA-Edit</figcaption><img src="static/images/qual/sd35-teacup-cake-fiaedit.jpg" width="512" height="512" loading="lazy" alt="FIA-Edit: teacup to cake"></figure>
+              <figure><figcaption>FlowAlign</figcaption><img src="static/images/qual/sd35-teacup-cake-flowalign.jpg" width="512" height="512" loading="lazy" alt="FlowAlign: teacup to cake"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/sd35-teacup-cake-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: teacup to cake"></figure>
+    </div>
+            <p class="qual-prompt">teacup &rarr; <span>cake</span></p>
+    <div class="qual-row" style="--cols: 6">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/sd35-round-square-source.jpg" width="512" height="512" loading="lazy" alt="Source: round to square"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/sd35-round-square-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: round to square"></figure>
+              <figure><figcaption>DRFS</figcaption><img src="static/images/qual/sd35-round-square-drfs.jpg" width="512" height="512" loading="lazy" alt="DRFS: round to square"></figure>
+              <figure><figcaption>FIA-Edit</figcaption><img src="static/images/qual/sd35-round-square-fiaedit.jpg" width="512" height="512" loading="lazy" alt="FIA-Edit: round to square"></figure>
+              <figure><figcaption>FlowAlign</figcaption><img src="static/images/qual/sd35-round-square-flowalign.jpg" width="512" height="512" loading="lazy" alt="FlowAlign: round to square"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/sd35-round-square-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: round to square"></figure>
+    </div>
+            <p class="qual-prompt">round &rarr; <span>square</span></p>
+    <div class="qual-row" style="--cols: 6">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/sd35-cat-yarnball-source.jpg" width="512" height="512" loading="lazy" alt="Source: black and white cat to pink yarn ball"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/sd35-cat-yarnball-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: black and white cat to pink yarn ball"></figure>
+              <figure><figcaption>DRFS</figcaption><img src="static/images/qual/sd35-cat-yarnball-drfs.jpg" width="512" height="512" loading="lazy" alt="DRFS: black and white cat to pink yarn ball"></figure>
+              <figure><figcaption>FIA-Edit</figcaption><img src="static/images/qual/sd35-cat-yarnball-fiaedit.jpg" width="512" height="512" loading="lazy" alt="FIA-Edit: black and white cat to pink yarn ball"></figure>
+              <figure><figcaption>FlowAlign</figcaption><img src="static/images/qual/sd35-cat-yarnball-flowalign.jpg" width="512" height="512" loading="lazy" alt="FlowAlign: black and white cat to pink yarn ball"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/sd35-cat-yarnball-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: black and white cat to pink yarn ball"></figure>
+    </div>
+            <p class="qual-prompt">black and white cat &rarr; <span>pink yarn ball</span></p>
+
+    <h4 class="title is-6 backbone">FLUX.1-dev</h4>
+    <div class="flux">
+    <div class="qual-row" style="--cols: 4">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/flux-dog-monkey-source.jpg" width="512" height="512" loading="lazy" alt="Source: dog to monkey"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/flux-dog-monkey-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: dog to monkey"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/flux-dog-monkey-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: dog to monkey"></figure>
+              <figure><figcaption>RF-Inv</figcaption><img src="static/images/qual/flux-dog-monkey-rfinv.jpg" width="512" height="512" loading="lazy" alt="RF-Inv: dog to monkey"></figure>
+    </div>
+            <p class="qual-prompt">dog &rarr; <span>monkey</span></p>
+    <div class="qual-row" style="--cols: 4">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/flux-rat-pig-source.jpg" width="512" height="512" loading="lazy" alt="Source: rat to pig"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/flux-rat-pig-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: rat to pig"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/flux-rat-pig-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: rat to pig"></figure>
+              <figure><figcaption>RF-Inv</figcaption><img src="static/images/qual/flux-rat-pig-rfinv.jpg" width="512" height="512" loading="lazy" alt="RF-Inv: rat to pig"></figure>
+    </div>
+            <p class="qual-prompt">rat &rarr; <span>pig</span></p>
+    <div class="qual-row" style="--cols: 4">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/flux-cup-candle-source.jpg" width="512" height="512" loading="lazy" alt="Source: cup to candle"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/flux-cup-candle-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: cup to candle"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/flux-cup-candle-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: cup to candle"></figure>
+              <figure><figcaption>RF-Inv</figcaption><img src="static/images/qual/flux-cup-candle-rfinv.jpg" width="512" height="512" loading="lazy" alt="RF-Inv: cup to candle"></figure>
+    </div>
+            <p class="qual-prompt">cup &rarr; <span>candle</span></p>
+    <div class="qual-row" style="--cols: 4">
+              <figure><figcaption>Source</figcaption><img src="static/images/qual/flux-bear-toy-source.jpg" width="512" height="512" loading="lazy" alt="Source: brown bear to knitted brown bear toy"></figure>
+              <figure class="ours"><figcaption>FCEdit</figcaption><img src="static/images/qual/flux-bear-toy-fcedit.jpg" width="512" height="512" loading="lazy" alt="FCEdit: brown bear to knitted brown bear toy"></figure>
+              <figure><figcaption>FlowEdit</figcaption><img src="static/images/qual/flux-bear-toy-flowedit.jpg" width="512" height="512" loading="lazy" alt="FlowEdit: brown bear to knitted brown bear toy"></figure>
+              <figure><figcaption>RF-Inv</figcaption><img src="static/images/qual/flux-bear-toy-rfinv.jpg" width="512" height="512" loading="lazy" alt="RF-Inv: brown bear to knitted brown bear toy"></figure>
+    </div>
+            <p class="qual-prompt">brown bear &rarr; <span>knitted brown bear toy</span></p>
+    </div>
+    <p class="figure-caption">
+      FCEdit achieves semantically aligned edits while better preserving the source structure in non-edited regions.
+    </p>
+
+    <h3 class="title is-4">Quantitative comparison</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth results-table">
+        <thead>
+          <tr class="groups"><th></th><th></th><th><span>Structure</span></th><th colspan="4"><span>Background preservation</span></th><th colspan="2"><span>CLIP similarity</span></th></tr>
+          <tr><th scope="col">Method</th><th scope="col" class="inv">Inv-F</th><th scope="col">Dist. &times;10<sup>3</sup> &darr;</th><th scope="col">PSNR &uarr;</th><th scope="col">LPIPS &times;10<sup>3</sup> &darr;</th><th scope="col">MSE &times;10<sup>4</sup> &darr;</th><th scope="col">SSIM &times;10<sup>2</sup> &uarr;</th><th scope="col">Whole &uarr;</th><th scope="col">Edited &uarr;</th></tr>
+        </thead>
+        <tbody>
+          <tr class="backbone-row"><th colspan="9" scope="rowgroup"><span>Stable Diffusion 3.5</span></th></tr>
+                <tr class="ours"><th scope="row">FCEdit (Ours)</th><td class="mark">&#10003;</td><td><strong>10.14</strong></td><td><strong>27.35</strong></td><td><strong>48.40</strong></td><td><u>29.49</u></td><td><strong>90.03</strong></td><td><strong>26.95</strong></td><td>23.26</td></tr>
+                <tr><th scope="row">FlowEdit</th><td class="mark">&#10003;</td><td>23.45</td><td>23.24</td><td>93.51</td><td>69.90</td><td>85.12</td><td><u>26.80</u></td><td><strong>23.69</strong></td></tr>
+                <tr><th scope="row">FlowAlign</th><td class="mark">&#10003;</td><td>31.15</td><td>24.60</td><td>64.61</td><td>48.99</td><td>86.76</td><td>25.70</td><td>22.40</td></tr>
+                <tr><th scope="row">FIA-Edit</th><td class="mark">&#10003;</td><td><u>10.34</u></td><td><u>27.31</u></td><td><u>55.07</u></td><td><strong>28.66</strong></td><td><u>89.20</u></td><td>25.90</td><td>22.78</td></tr>
+                <tr><th scope="row">DRFS</th><td class="mark">&#10003;</td><td>14.36</td><td>25.99</td><td>64.83</td><td>38.04</td><td>88.36</td><td>26.46</td><td><u>23.36</u></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="backbone-row"><th colspan="9" scope="rowgroup"><span>FLUX.1-dev</span></th></tr>
+                <tr class="ours"><th scope="row">FCEdit (Ours)</th><td class="mark">&#10003;</td><td><strong>14.42</strong></td><td><strong>25.19</strong></td><td><strong>64.94</strong></td><td><strong>46.83</strong></td><td><strong>89.27</strong></td><td><u>25.42</u></td><td>22.01</td></tr>
+                <tr><th scope="row">RF-Inversion</th><td class="mark">&#10007;</td><td>64.45</td><td>17.65</td><td>249.99</td><td>231.18</td><td>64.68</td><td>25.23</td><td><u>22.84</u></td></tr>
+                <tr><th scope="row">FlowEdit</th><td class="mark">&#10003;</td><td><u>28.36</u></td><td><u>21.95</u></td><td><u>108.45</u></td><td><u>95.39</u></td><td><u>84.14</u></td><td><strong>26.18</strong></td><td><strong>22.89</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figure-caption">
+      Results on PIE-Bench (700 images, nine editing categories). Inv-F denotes inversion-free methods. The best and second-best scores within each backbone are <strong>bold</strong> and <u>underlined</u>.
+    </p>
+
+    <h3 class="title is-4">Human preference study</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth results-table preference-table">
+        <thead>
+          <tr><th scope="col">Method</th><th scope="col">Semantic alignment &uarr;</th><th scope="col">Source consistency &uarr;</th><th scope="col">Overall preference &uarr;</th></tr>
+        </thead>
+        <tbody>
+                <tr class="ours"><th scope="row">FCEdit (Ours)</th><td><strong>37.8</strong></td><td><strong>36.8</strong></td><td><strong>38.3</strong></td></tr>
+                <tr><th scope="row">DRFS</th><td>18.8</td><td>18.8</td><td>17.0</td></tr>
+                <tr><th scope="row">FIA-Edit</th><td>15.3</td><td><u>21.2</u></td><td>15.5</td></tr>
+                <tr><th scope="row">FlowAlign</th><td>13.3</td><td>14.5</td><td>10.5</td></tr>
+                <tr><th scope="row">FlowEdit</th><td><u>24.7</u></td><td>16.3</td><td><u>20.8</u></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figure-caption">
+      Selection rates (%) from 25 participants, who could pick up to two of five anonymized methods for each criterion.
+    </p>
+  </div>
+</section>
+
+<!-- BibTeX citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="button is-small is-rounded" type="button" id="copy-bibtex"><span class="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg></span><span id="copy-label" aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code id="bibtex-code">@inproceedings{2027fcedit,
   title     = {FCEdit: Frequency-Calibrated Endpoint Correction for
                Source-Consistent Inversion-Free Flow Editing},
   author    = {Lee, Soyun and Park, Chaewon and Lee, Sehwa and
@@ -479,69 +313,23 @@
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }</code></pre>
-        </div>
-      </div>
-    </section>
-  </main>
+  </div>
+</section>
+</main>
 
-  <footer>
-    <div>
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>FCEdit</a>
-      <p>Frequency-calibrated, source-consistent flow editing.</p>
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <p>
+        This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+        This website is licensed under a <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+      </p>
     </div>
-    <p>AAAI 2027 · Page design inspired by <a href="https://research-template.roman.technology/" target="_blank" rel="noreferrer">Roman Hauksson-Neill's research template</a>.</p>
-  </footer>
+  </div>
+</footer>
 
-  <script>
-  (function () {
-    document.body.classList.remove('no-js');
-
-    /* nav background on scroll */
-    var nav = document.querySelector('.site-nav');
-    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    /* reveal on scroll */
-    var revealables = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      revealables.forEach(function (el) { io.observe(el); });
-    } else { revealables.forEach(function (el) { el.classList.add('visible'); }); }
-
-    /* best / second-best marking in the main table, per backbone group */
-    ['#main-table', '#pref-table'].forEach(function (sel) {
-    var heads = document.querySelectorAll(sel + ' thead tr:last-child th');
-    document.querySelectorAll(sel + ' tbody').forEach(function (tb) {
-      var rows = Array.prototype.filter.call(tb.rows, function (r) { return !r.classList.contains('group'); });
-      heads.forEach(function (th, col) {
-        var dir = th.dataset.dir; if (!dir) return;
-        var vals = rows.map(function (r) { return parseFloat(r.cells[col].textContent); });
-        var order = vals.slice().sort(function (a, b) { return dir === 'min' ? a - b : b - a; });
-        rows.forEach(function (r, i) {
-          if (vals[i] === order[0]) r.cells[col].classList.add('best');
-          else if (vals[i] === order[1]) r.cells[col].classList.add('second');
-        });
-      });
-    });
-    });
-
-    /* optional gallery: show only if assets/hero-grid.png exists */
-    var gImg = document.getElementById('gallery-img');
-    var probe = new Image();
-    probe.onload = function () { document.getElementById('gallery').hidden = false; };
-    probe.src = gImg.getAttribute('src');
-
-    /* copy BibTeX */
-    var copyBtn = document.querySelector('[data-copy]');
-    copyBtn.addEventListener('click', function () {
-      var text = document.getElementById('bibtex').textContent;
-      var done = function () { var sp = copyBtn.querySelector('span'); sp.textContent = 'Copied'; setTimeout(function () { sp.textContent = 'Copy'; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
-      else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
-    });
-  })();
-  </script>
+<script src="static/js/katex.min.js"></script>
+<script src="static/js/auto-render.min.js"></script>
+<script src="static/js/index.js"></script>
 </body>
 </html>
